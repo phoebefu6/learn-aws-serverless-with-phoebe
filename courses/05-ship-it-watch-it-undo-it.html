@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 5 of 6. Describe your app in one file, release a new version to a few users first, and follow one failed request through three logs. Ends with a 25-minute Python drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Ship it, watch it, undo it - learn aws serverless with phoebe">
+<meta property="og:description" content="Session 5 of 6. Describe your app in one file, release a new version to a few users first, and follow one failed request through three logs. Ends with a 25-minute Python drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-aws-serverless-with-phoebe/courses/05-ship-it-watch-it-undo-it.html">
+<!-- social:end -->
+<title>Session 5 · Ship it, watch it, undo it - learn aws serverless with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-aws-serverless-with-phoebe</a> / Session 5 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">Serverless and Event-Driven Apps with Phoebe · Session 5 of 6</div>
+<h1>Ship it, watch it, <span class="accent">undo it</span></h1>
+<p class="sub">The new version has no errors, and patients still get no texts. This session shows how to release to a few people first, find the real cause, and go back quickly.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · File, release, logs</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">Monday, 8:00. A new version of the booking function goes to a few patients. At 8:20 somebody calls: "I booked, but I never got a text." The booking function's log shows no errors at all. The release still looks fine, and in ten minutes everyone will get it.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> A tested Python script that follows one request through three logs and tells you whether to undo a release.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers infrastructure as code with AWS SAM</span><h2>Write the whole app down</h2><span class="tag concept">4 min live</span></div>
+<p class="lede">You could build the app by clicking in the AWS console. Then nobody can check it, repeat it, or put it back. Describe it in a file instead, and let AWS build it from there.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One template file describes the API, two functions, a table and a queue. sam deploy sends it to CloudFormation, which builds everything as one stack. sam delete removes the stack.">
+<defs><filter id="saSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="saAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.saH{font:800 13px Inter,sans-serif;fill:#1B2038}.saS{font:400 12px Inter,sans-serif;fill:#1B2038}.saA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#saSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="70" width="190" height="150" rx="10" fill="#C3CCEA"/><rect x="330" y="110" width="180" height="70" rx="10" fill="#FFFFFF"/><rect x="620" y="50" width="230" height="190" rx="10" fill="#E6F8F0"/><path d="M224 145 L325 145" marker-end="url(#saAr)"/><path d="M514 145 L615 145" marker-end="url(#saAr)"/><rect x="640" y="82" width="90" height="40" rx="10" fill="#FFFFFF"/><rect x="742" y="82" width="90" height="40" rx="10" fill="#FFFFFF"/><rect x="640" y="134" width="90" height="40" rx="10" fill="#FFFFFF"/><rect x="742" y="134" width="90" height="40" rx="10" fill="#FFFFFF"/><rect x="640" y="186" width="192" height="40" rx="10" fill="#FFFFFF"/></g>
+<text class="saA" x="30" y="52">TEMPLATE.YAML</text><text class="saS" x="46" y="100">an API</text><text class="saS" x="46" y="122">two functions</text><text class="saS" x="46" y="144">two tables</text><text class="saS" x="46" y="166">a queue</text><text class="saS" x="46" y="188">who may do what</text><text class="saA" x="236" y="132">SAM DEPLOY</text><text class="saH" x="346" y="140">CloudFormation</text><text class="saS" x="346" y="161">builds or changes</text><text class="saA" x="636" y="70">ONE STACK</text><text class="saH" x="654" y="107">API</text><text class="saH" x="756" y="107">Book</text><text class="saH" x="654" y="159">Text</text><text class="saH" x="756" y="159">Tables</text><text class="saH" x="654" y="211">Queue + roles</text><text class="saS" x="30" y="270">Change the file, deploy again, and only the differences change. If a change fails, AWS goes back to the last version that worked.</text></svg><figcaption>🔍 Click to zoom - one file in, one stack out, and one command to remove it</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>Reading a SAM template<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>AWS SAM is a shorter way to write CloudFormation templates for serverless apps. This part describes the booking function:</p><div class='prompt-box good'><span class='label'>★ template.yaml</span>BookingFunction:
+  Type: AWS::Serverless::Function
+  Properties:
+    CodeUri: booking/
+    Handler: app.lambda_handler
+    MemorySize: 1024
+    Timeout: 5
+    AutoPublishAlias: live
+    DeploymentPreference:
+      Type: Canary10Percent5Minutes
+      Alarms: [!Ref TooManyErrors]</div><p>The memory and time limit you chose in session 1 are now in the file, where a colleague can review them.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Four commands<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Command</th><th>What it does</th></tr><tr><td><strong>sam validate --lint</strong></td><td>Checks the file before anything is built</td></tr><tr><td><strong>sam deploy --guided</strong></td><td>Asks a few questions the first time, then builds the stack</td></tr><tr><td><strong>sam local invoke</strong></td><td>Runs a function on your computer. Needs Docker</td></tr><tr><td><strong>sam delete</strong></td><td>Removes the stack. You cannot undo it</td></tr></table><p>You use three of them in the AWS lab. The AWS CDK does the same job from Python or TypeScript code, and it is also in the exam.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers versions, aliases and gradual releases</span><h2>A few patients first</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">A published version of a function never changes. An <strong>alias</strong> is a name, such as "live", that points to a version. It can also share requests between two versions, so you can try a new one with a few patients.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Patients call a name, live, that points to two versions. Nine in ten requests go to version 7 and one in ten to version 8. An alarm watches errors. If it goes off, all requests return to version 7.">
+<defs><filter id="sbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="sbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.sbH{font:800 13px Inter,sans-serif;fill:#1B2038}.sbS{font:400 12px Inter,sans-serif;fill:#1B2038}.sbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#sbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="110" width="130" height="60" rx="10" fill="#FFFFFF"/><rect x="250" y="104" width="150" height="72" rx="10" fill="#C3CCEA"/><rect x="550" y="56" width="200" height="60" rx="10" fill="#86DDB8"/><rect x="550" y="166" width="200" height="60" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><path d="M164 140 L245 140" marker-end="url(#sbAr)"/><path d="M404 128 L545 92" marker-end="url(#sbAr)"/><path d="M404 152 L545 192" marker-end="url(#sbAr)" stroke-dasharray="7 6"/></g>
+<text class="sbH" x="46" y="145">Patients</text><text class="sbH" x="266" y="134">live</text><text class="sbS" x="266" y="156">an alias</text><text class="sbH" x="566" y="82">Version 7</text><text class="sbS" x="566" y="102">works, never changes</text><text class="sbH" x="566" y="192">Version 8</text><text class="sbS" x="566" y="212">new, being watched</text><text class="sbA" x="440" y="88">9 IN 10</text><text class="sbA" x="440" y="196">1 IN 10</text><text class="sbS" x="30" y="262">If the alarm goes off, live points only to version 7 again. Nobody has to rebuild anything.</text></svg><figcaption>🔍 Click to zoom - a few patients try the new version, and an alarm can undo it</figcaption></figure>
+<details class="card"><summary><span class="mode live">Live</span>What the two release lines mean<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>In the template above, <code>AutoPublishAlias: live</code> makes a new version for each deployment. <code>Canary10Percent5Minutes</code> sends 10% of requests to it, waits five minutes, then sends the rest.</p><p>If one of the alarms goes off in that time, AWS moves everyone back to the old version. Without an alarm, nothing is watching, and a bad version simply reaches everyone five minutes later.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>What the alarm must see<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>In the story above, the new booking function has no errors. It writes the date in a new way, and the text function cannot read it. So the alarm must also watch the function that comes next, and the dead-letter queue.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Changes that cannot be undone by a version<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Going back restores the code, not the data. Rows and messages that the bad version wrote are still there. Make new code read both the old and the new shape first, and only then start writing the new one.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers structured logging and tracing</span><h2>Logs that answer questions</h2><span class="tag concept">6 min live</span></div>
+<p class="lede">Each function writes its own log. A patient's booking passes through three of them. Three small habits turn three logs into one story.</p>
+<p><strong>Try it.</strong> Switch on one habit at a time, and see which questions become easy.</p>
+<div class="lp-box" id="find-lab"></div>
+<details class="card"><summary><span class="mode live">Live</span>One line, written for a search<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Write each log line as JSON, with the same field names in every function:</p><div class='prompt-box good'><span class='label'>★ One line</span>{&quot;service&quot;: &quot;booking&quot;, &quot;version&quot;: 8, &quot;request_id&quot;: &quot;r-034&quot;, &quot;level&quot;: &quot;INFO&quot;, &quot;message&quot;: &quot;booking saved&quot;}</div><p>In CloudWatch, Logs Insights can then search by field. Put the request ID in every message you send to a queue, because the next function gets a new ID of its own.</p><p>Do not write names, phone numbers or tokens in a log. Many people can read logs.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Tracing: the same idea, drawn for you<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>A trace shows one request as a line through all the services it touched, with the time spent in each. It is good for the question &quot;why is it slow?&quot;</p><p>AWS X-Ray collects traces. AWS put the X-Ray SDK into maintenance mode in February 2026, and recommends OpenTelemetry for new code. Older guides and practice questions may still use the X-Ray SDK.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Logs cost money too<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>CloudWatch keeps logs forever unless you choose a limit. Set one for every log, such as 30 days, in the same template as the function.</p></div></details></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Follow one failed booking</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">You get three log files from Monday morning, with 60 bookings in them. Find what happened to request r-034, then decide what to do with version 8. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="5" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Look before you code (3 min).</strong> Open the three logs in <code>starter/session-05</code>. Search for <code>r-034</code> by hand, in each file. Then look at the START and REPORT lines, which are not JSON.</p><div class="prompt-box good"><span class="label">★ Two lines from booking.log</span>START RequestId: r-001 Version: 7
+{"time": "08:00:00.040", "service": "booking", "version": 7, "request_id": "r-001", "level": "INFO", "message": "booking saved", ...}</div></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-05
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> The important one is <code>by_version</code>. It counts a booking as failed if <em>any</em> service had an error for that request ID, not only the booking function.</p><div class="prompt-box good"><span class="label">★ The five functions</span>read_log(text)               only the lines that are JSON objects
+follow(events, request_id)   one request, oldest first
+failed_requests(events)      request IDs with an error anywhere
+by_version(events, service)  {version: (handled, failed)}
+decide(counts, new)          undo, wait or continue</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code>. Compare the slot in line 2 with the slot in line 3.</p><div class="prompt-box good"><span class="label">★ What you should see</span>08:12:39.000  api         INFO  POST /bookings
+08:12:39.040  booking v8  INFO  booking saved  2027-01-15T09:40
+08:12:39.062  booking v8  INFO  message queued  15/01/2027 09:40
+08:12:41.000  texts   v4  ERROR cannot read slot '15/01/2027 09:40'
+
+Booking function
+  version 7: 52 requests, 0 failed
+  version 8: 8 requests, 8 failed
+
+Version 8: undo</div></div><div class="step"><p><strong>Tell the team (3 min).</strong> Out loud, in three sentences: what patients saw, what caused it, and what you are doing now. Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good answer.</strong> "Since 8:00, 8 of 60 patients booked but got no text. Their bookings are safe. Version 8 of the booking function writes the date in a new way, and the text function cannot read it, so I am moving everyone back to version 7. Then I will send those eight texts, and add a test that runs both functions together."</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def read_log(text: str) -&gt; list[dict]:
+    """Every line that is a JSON object. Skip the others: Lambda adds plain START and REPORT lines."""
+    found = []
+    for line in text.splitlines():
+        try:
+            data = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(data, dict):
+            found.append(data)
+    return found
+
+
+def follow(events: list[dict], request_id: str) -&gt; list[dict]:
+    """The events of one request, oldest first."""
+    return sorted((e for e in events if e.get("request_id") == request_id), key=lambda e: e["time"])
+
+
+def failed_requests(events: list[dict]) -&gt; set[str]:
+    """Request IDs with at least one ERROR line. A WARN is not a failure."""
+    return {e["request_id"] for e in events if e.get("level") == "ERROR"}
+
+
+def by_version(events: list[dict], service: str) -&gt; dict[int, tuple[int, int]]:
+    """For each version of this service: (requests it handled, how many of those requests failed anywhere)."""
+    failed = failed_requests(events)
+    handled: dict[int, set[str]] = {}
+    for e in events:
+        if e.get("service") == service:
+            handled.setdefault(e["version"], set()).add(e["request_id"])
+    return {v: (len(ids), len(ids &amp; failed)) for v, ids in sorted(handled.items())}
+
+
+def decide(counts: dict[int, tuple[int, int]], new: int, limit: float = 0.05, enough: int = 5) -&gt; str:
+    """"undo" if the new version fails for more than `limit` of its requests. "wait" if it had fewer than `enough`
+    requests. Otherwise "continue".
+    """
+    handled, failed = counts.get(new, (0, 0))
+    if handled &lt; enough:
+        return "wait"
+    return "undo" if failed / handled &gt; limit else "continue"</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: how soon could you have known?<span class="mini">8 min</span><span class="caret">▶</span></summary><div class="body"><p>Give <code>decide</code> only the events up to a certain time, and move that time forward minute by minute. When does the answer change from &quot;wait&quot; to &quot;undo&quot;?</p><p>Then set <code>enough</code> to 2. You find out sooner, but now two unlucky failures can undo a good release. Choose a number for Brackenhall and write down why.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 6</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Give it only <code>booking.log</code> and ask what is wrong. Then give it all three. Notice what it needed.</li><li><strong>Read one log at work.</strong> Can you follow one customer through it? If not, which of the three habits is missing?</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 5 in your passport.</p><div class="quiz-q" data-answer="0"><p class="qtext">1 · You want 10% of requests to use a new Lambda version for a few minutes, and to go back by itself if errors rise. What do you need?</p><button class="qopt" type="button">A · An alias, a gradual deployment and an alarm</button><button class="qopt" type="button">B · A second AWS account</button><button class="qopt" type="button">C · A larger memory setting</button><button class="qopt" type="button">D · A queue in front of the function</button><p class="qwhy">The alias shares requests between two versions, and the alarm triggers the way back. Without the alarm, nobody stops a bad release.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">2 · A request passes through three functions. What helps most when you look for the one that failed?</p><button class="qopt" type="button">A · More memory for all three</button><button class="qopt" type="button">B · A longer time limit</button><button class="qopt" type="button">C · Three separate log formats</button><button class="qopt" type="button">D · The same request ID in every log line and message</button><p class="qwhy">Each function gets its own ID from AWS, so you must pass the first one along. Then one search shows the whole path.</p></div><div class="quiz-q" data-answer="2"><p class="qtext">3 · After you undo a bad version, some old messages still fail. Why?</p><button class="qopt" type="button">A · The alias is broken</button><button class="qopt" type="button">B · Lambda is still starting</button><button class="qopt" type="button">C · The bad version already wrote messages in the wrong shape</button><button class="qopt" type="button">D · The logs were deleted</button><p class="qwhy">Going back changes the code, not the data. Messages and rows that were already written must be repaired or sent again.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Developer - Associate exam guide, DVA-C03</span><span class="note">Tasks 3.2, 3.3, 4.1 and 4.2: SAM, gradual release, rollback, logs and traces; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS SAM developer guide</span><span class="note">Templates, deploy, delete, gradual deployments and alarms; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Lambda, CloudWatch Logs and X-Ray guides</span><span class="note">Versions, aliases, keeping logs, move to OpenTelemetry; read 2026-12-25</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">CodePipeline, containers and AI-assisted testing</span><span class="note">In the exam guide. Release pipelines come later in this series</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The logs and the release are invented for teaching</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 5 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>One file</b><span>The template is the app. Review it like code.</span></div><div class="cheat-item"><b>Version and alias</b><span>A version never changes. An alias points to one, or shares between two.</span></div><div class="cheat-item"><b>No alarm, no undo</b><span>Something must watch the new version.</span></div><div class="cheat-item"><b>Watch the next function</b><span>A bad message fails later, somewhere else.</span></div><div class="cheat-item"><b>Request ID</b><span>In every line, and in every message you send.</span></div><div class="cheat-item"><b>Undo changes code</b><span>Not the data that was already written.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>Many steps, one booking. One more request from the director, and it is the hardest one: a room, a scanner, a deposit and a text that must all happen, or none of them. You build it live, in 60 minutes.</p></div>
+<footer class="pagefoot"><span>Session 5 of 6 · learn-aws-serverless-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="04-who-is-asking.html">← Prev: Who is asking?</a> &nbsp;·&nbsp; <a href="06-many-steps-one-booking.html">Next: Many steps, one booking →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

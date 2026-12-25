@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. Sign-in and tokens, one role for each function, secrets, links that expire, and a small TypeScript page. Ends with a 25-minute Python drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Who is asking? - learn aws serverless with phoebe">
+<meta property="og:description" content="Session 4 of 6. Sign-in and tokens, one role for each function, secrets, links that expire, and a small TypeScript page. Ends with a 25-minute Python drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-aws-serverless-with-phoebe/courses/04-who-is-asking.html">
+<!-- social:end -->
+<title>Session 4 · Who is asking? - learn aws serverless with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-aws-serverless-with-phoebe</a> / Session 4 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">Serverless and Event-Driven Apps with Phoebe · Session 4 of 6</div>
+<h1>Who is <span class="accent">asking?</span></h1>
+<p class="sub">A patient changes one digit in the address and reads someone else's appointment. This session shows how to know who is asking, and how to give people and functions only what is theirs.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Token, role, link</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">A patient sends Brackenhall a worrying email. "I looked at my booking, and the address ended in B-101. I changed it to B-102, and I could read somebody else's appointment." The patient was signed in, with a real password. Nothing was hacked. The function never asked whose booking it was.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> Tested Python checks that refuse altered, expired and borrowed tokens, and show patients only their own bookings.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers authentication, authorization and tokens</span><h2>A token is a signed note</h2><span class="tag concept">6 min live</span></div>
+<p class="lede">After sign-in, the browser gets a token. It is a short text that says who the patient is, which app it is for, and when it ends. It is signed, so nobody can change it without breaking the signature. It is not secret writing: anyone who holds it can read it, and use it.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The patient signs in at Cognito and gets a token. The booking page sends the token with each request. API Gateway checks the token. The function reads the patient ID from the checked token and looks up only that patient's bookings.">
+<defs><filter id="saSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="saAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.saH{font:800 13px Inter,sans-serif;fill:#1B2038}.saS{font:400 12px Inter,sans-serif;fill:#1B2038}.saA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#saSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="150" width="150" height="70" rx="10" fill="#FFFFFF"/><rect x="270" y="40" width="180" height="60" rx="10" fill="#C3CCEA"/><rect x="270" y="150" width="180" height="70" rx="10" fill="#C3CCEA"/><rect x="540" y="150" width="140" height="70" rx="10" fill="#86DDB8"/><rect x="740" y="150" width="110" height="70" rx="10" fill="#FFFFFF"/><path d="M105 146 L105 70 L265 70" marker-end="url(#saAr)"/><path d="M300 104 C290 130 230 136 184 158" marker-end="url(#saAr)" stroke-dasharray="7 6"/><path d="M184 192 L265 192" marker-end="url(#saAr)"/><path d="M454 185 L535 185" marker-end="url(#saAr)"/><path d="M684 185 L735 185" marker-end="url(#saAr)"/></g>
+<text class="saH" x="46" y="180">Booking page</text><text class="saS" x="46" y="201">in the browser</text><text class="saH" x="286" y="66">Cognito</text><text class="saS" x="286" y="86">checks the password</text><text class="saH" x="286" y="180">API Gateway</text><text class="saS" x="286" y="201">checks the token</text><text class="saH" x="556" y="180">Function</text><text class="saS" x="556" y="201">is it theirs?</text><text class="saH" x="756" y="180">Table</text><text class="saS" x="756" y="201">bookings</text><text class="saA" x="116" y="60">1  SIGN IN</text><text class="saA" x="150" y="120">2  TOKEN</text><text class="saA" x="190" y="244">3  REQUEST + TOKEN</text><text class="saA" x="458" y="170">4  WHO</text><text class="saS" x="30" y="282">A bad token stops at API Gateway. Your function never runs, and you do not have to write that check on AWS.</text></svg><figcaption>🔍 Click to zoom - the patient ID comes from the token, never from the form</figcaption></figure>
+<p><strong>Try it.</strong> Four requests arrive. Switch the checks on and off, and see which requests get in.</p>
+<div class="lp-box" id="door-lab"></div>
+<details class="card"><summary><span class="mode live">Live</span>Two questions, two checks<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Question</th><th>Name</th><th>Who checks it</th></tr><tr><td><strong>Who are you?</strong></td><td>Authentication</td><td>Cognito and API Gateway</td></tr><tr><td><strong>May you see this?</strong></td><td>Authorization</td><td>Your function. Nobody else knows who owns booking B-102</td></tr></table><p>Take the patient ID from the checked token. In Cognito it is called <code>sub</code>. If you read it from the form or the address, anyone can type another one.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Two kinds of token<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Cognito gives an <strong>ID token</strong>, which tells your page about the person, and an <strong>access token</strong>, which is for calling your API. Send the access token.</p><p>You can set an access token to last from 5 minutes to 1 day. Shorter is safer, because a simple check of the token cannot see that somebody has signed out.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>What API Gateway checks for you<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>An HTTP API can use a <strong>JWT authorizer</strong>. It checks the signature with the public key of your sign-in service, then who made the token, which app it is for, and whether it has expired. It accepts only RSA signatures.</p><p>The drill uses a simpler kind of signature with one shared key, so that you need no extra library. The other checks are the same.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers roles, least privilege and secrets</span><h2>Give each function only what it needs</h2><span class="tag concept">4 min live</span></div>
+<p class="lede">Functions also need permission. Each one has an <strong>execution role</strong>, which says what it may do on AWS. If someone finds a hole in one function, its role decides how much they can reach.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Each function has its own role. The booking function may save bookings and leave messages. The text function may save which texts it sent. Neither can do what the other does.">
+<defs><filter id="sbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="sbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.sbH{font:800 13px Inter,sans-serif;fill:#1B2038}.sbS{font:400 12px Inter,sans-serif;fill:#1B2038}.sbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#sbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="70" width="180" height="60" rx="10" fill="#86DDB8"/><rect x="30" y="160" width="180" height="60" rx="10" fill="#86DDB8"/><rect x="330" y="54" width="220" height="40" rx="10" fill="#FFFFFF"/><rect x="330" y="104" width="220" height="40" rx="10" fill="#FFFFFF"/><rect x="330" y="170" width="220" height="40" rx="10" fill="#FFFFFF"/><rect x="660" y="62" width="190" height="60" rx="10" fill="#C3CCEA" stroke-dasharray="7 6"/><path d="M214 92 L325 76" marker-end="url(#sbAr)"/><path d="M214 106 L325 122" marker-end="url(#sbAr)"/><path d="M214 190 L325 190" marker-end="url(#sbAr)"/></g>
+<text class="sbA" x="30" y="50">FUNCTION</text><text class="sbA" x="330" y="40">MAY DO</text><text class="sbA" x="660" y="46">MAY NOT DO</text><text class="sbH" x="46" y="96">Booking</text><text class="sbS" x="46" y="116">has its own role</text><text class="sbH" x="46" y="186">Texts</text><text class="sbS" x="46" y="206">has its own role</text><text class="sbS" x="346" y="79">save a row in Bookings</text><text class="sbS" x="346" y="129">leave a message in the queue</text><text class="sbS" x="346" y="195">save a row in Sent texts</text><text class="sbS" x="676" y="88">read letters, delete tables,</text><text class="sbS" x="676" y="108">or anything else</text></svg><figcaption>🔍 Click to zoom - two functions, two roles, and no spare permissions</figcaption></figure>
+<details class="card"><summary><span class="mode live">Live</span>Where to keep a password<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Place</th><th>Use it?</th></tr><tr><td><strong>In the code</strong></td><td>Never. It stays in the history for years</td></tr><tr><td><strong>In an environment variable</strong></td><td>Fine for a table name. AWS recommends Secrets Manager for secrets</td></tr><tr><td><strong>In AWS Secrets Manager</strong></td><td>Yes. The function's role must allow it to read that one secret</td></tr></table><p>Best of all is no password. The booking function reaches its table through its role, so there is nothing to steal.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Finding holes in a policy file<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p><a href="https://phoebefu6.github.io/learn-aws-launchpad-with-phoebe/">AWS and AI Launchpad ↗</a>, session 3, has a drill that finds risky permissions. <a href="https://phoebefu6.github.io/learn-aws-with-phoebe/">AWS for data and AI teams ↗</a>, session B2, writes policies as code.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>AI services need the same care<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>The newest exam adds the security of AI services. The questions are the same as here: who may call the model, what may be in the input, and what may it do. Remove patient details before you send text to a model, and never let a model's answer choose whose data to show.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers presigned links and browser rules</span><h2>A link that ends</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">A patient wants to download an appointment letter. Do not make the file public, and do not send it through your function. Give the patient a link that works for a few minutes.</p>
+<details class="card" open><summary><span class="mode live">Live</span>Presigned links in Amazon S3<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Your function checks that the letter belongs to this patient, then signs a link to that one file. The link carries the permission, so <strong>anyone who has it can use it</strong> until it ends. Make it short: five minutes is plenty for a download.</p><ul><li>From code, a link can last up to 7 days.</li><li>It can never do more than the role that signed it.</li><li>A Lambda function signs with temporary credentials. When those end, the link ends too, even if you asked for longer.</li></ul></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Why the browser says no<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Your page and your API have different addresses. Browsers then block the page from reading the answer, unless the API allows that address. This is called <strong>CORS</strong>.</p><p>Tell API Gateway which website may call it, and it answers the browser's question for you. List your own address, not everyone's.</p><p>CORS protects patients from other websites. It does not protect your API: a script can call it without a browser.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Not found, or not allowed?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>When a patient asks for a booking that is not theirs, answer 404, the same as for a booking that does not exist. &quot;Not allowed&quot; would tell them that B-102 is real.</p></div></details></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Check who is asking</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">Ten tokens ask for booking B-101. One belongs to the right patient. The others are expired, altered, borrowed or nonsense. Let one in, and refuse nine without crashing. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="4" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Look before you code (3 min).</strong> Open <code>starter/session-04/tokens.py</code> and read the comment at the top and <code>SAMPLES</code>. For each of the ten, guess: 200, 401 or 404?</p><div class="prompt-box good"><span class="label">★ A token has three parts</span>header . claims . signature
+
+header     {"alg": "HS256"}
+claims     {"sub": "patient-1", "client_id": "booking-page", "exp": ...}
+signature  made from the first two parts and the key</div></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-04
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> Start with <code>decode</code>. In <code>signature_ok</code>, do not trust the token's own word about how it was signed: one sample says that no signature is needed.</p><div class="prompt-box good"><span class="label">★ The five functions</span>decode(part)                 undo the text encoding
+signature_ok(token, key)     signed by us, and unchanged?
+claims_ok(claims, now)       for this app, and still valid?
+who_is(token, now)           the patient, or None. Never a crash
+show_booking(bookings, booking_id, token, now)   200, 401 or 404</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code> and compare it with your guesses.</p><div class="prompt-box good"><span class="label">★ What you should see</span>Who asks for booking B-101   Answer
+patient 1, signed in         200
+patient 2, signed in         404
+expired an hour ago          401
+claims were altered          401
+signed with another key      401
+says no signature needed     401
+from another website         401
+for another app              401
+an ID token                  401
+not a token                  401</div></div><div class="step"><p><strong>Answer the patient's email (3 min).</strong> Out loud: what was wrong, what did you change, and what will you check now? Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good answer.</strong> "Thank you for telling us. The page checked that you were signed in, but not that the booking was yours. It now checks both. We are looking through our records to see whether anyone else opened a booking that was not theirs, and we will contact those patients." The last sentence matters. In real life, tell the person responsible for privacy the same day.</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def decode(part: str) -&gt; bytes:
+    """Undo the text encoding of one token part. Tokens leave out the "=" at the end, so put it back first."""
+    return base64.urlsafe_b64decode(part + "=" * (-len(part) % 4))
+
+
+def signature_ok(token: str, key: bytes) -&gt; bool:
+    """Was this token signed with our key, and is it unchanged?
+
+    The header must say alg "HS256". Never let the token choose another method.
+    The signature covers "header.claims". Compare with hmac.compare_digest.
+    """
+    header, claims, signature = token.split(".")
+    if json.loads(decode(header)).get("alg") != "HS256":
+        return False
+    expected = hmac.new(key, f"{header}.{claims}".encode(), hashlib.sha256).digest()
+    return hmac.compare_digest(expected, decode(signature))
+
+
+def claims_ok(claims: dict, now: int) -&gt; bool:
+    """Is this token for us, and for now? Check iss, client_id, token_use ("access") and exp (after now)."""
+    return (
+        claims.get("iss") == tokens.ISSUER
+        and claims.get("client_id") == tokens.APP
+        and claims.get("token_use") == "access"
+        and claims.get("exp", 0) &gt; now
+    )
+
+
+def who_is(token: str, now: int, key: bytes = tokens.KEY) -&gt; str | None:
+    """The patient (sub) behind this token, or None if anything is wrong with it. Never raise."""
+    try:
+        if not signature_ok(token, key):
+            return None
+        claims = json.loads(decode(token.split(".")[1]))
+        return claims["sub"] if claims_ok(claims, now) else None
+    except (ValueError, KeyError, AttributeError):
+        return None
+
+
+def show_booking(bookings: dict, booking_id: str, token: str, now: int) -&gt; tuple[int, dict | None]:
+    """(401, None) if we do not know who is asking. (200, booking) if it is theirs. Otherwise (404, None).
+
+    Someone else's booking and a booking that does not exist get the same answer.
+    """
+    patient = who_is(token, now)
+    if patient is None:
+        return 401, None
+    booking = bookings.get(booking_id)
+    if booking is None or booking["owner"] != patient:
+        return 404, None
+    return 200, booking</div></div></details><details class="card"><summary><span class="mode live">Live</span>Second build: the booking page in TypeScript<span class="mini">20 min</span><span class="caret">▶</span></summary><div class="body"><p>TypeScript is JavaScript with types. A type says what a value must be, so <code>clinic: string</code> means text, and your editor warns you before the browser does. You need Node 22.6 or later.</p><ol><li>Open <code>starter/session-04/book.ts</code>. The page around it, with sign-in and the form, is already written in <code>lab/web/app.ts</code>.</li><li>Fill in <code>explain</code>: one sentence for each status code from session 1. The patient reads these, so write for a patient.</li><li>Fill in <code>book</code>: send the booking with <code>fetch</code>, and put the token in the <code>authorization</code> header.</li><li>Run the four tests. In the AWS lab, this file calls your real function.</li></ol><div class='prompt-box good'><span class='label'>★ In the terminal</span>node --experimental-strip-types --test book.test.ts</div><p>Notice what the page does <em>not</em> send: the patient's ID. The function takes that from the token. The worked answer is in <code>book.solution.ts</code>.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 5</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Ask it to add a new page for letters. Check whether it takes the patient ID from the token.</li><li><strong>Look at an address at work</strong> that ends in a number, in a system you are allowed to test. Who checks that the record is yours?</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 4 in your passport.</p><div class="quiz-q" data-answer="1"><p class="qtext">1 · A signed-in user changes the order number in the address, and sees another customer's order. What is missing?</p><button class="qopt" type="button">A · A stronger password rule</button><button class="qopt" type="button">B · A check in the function that the order belongs to this user</button><button class="qopt" type="button">C · HTTPS on the website</button><button class="qopt" type="button">D · A shorter token lifetime</button><p class="qwhy">The user was properly signed in, so authentication worked. The missing part is authorization, and only your code knows who owns the order.</p></div><div class="quiz-q" data-answer="2"><p class="qtext">2 · A Lambda function needs the password of a supplier's system. Where should it be?</p><button class="qopt" type="button">A · In the code, in a private repository</button><button class="qopt" type="button">B · In a public S3 file with a long name</button><button class="qopt" type="button">C · In AWS Secrets Manager, readable only by that function's role</button><button class="qopt" type="button">D · In the function's name</button><p class="qwhy">AWS recommends Secrets Manager for secrets. Code is copied and kept for years, and a long name is not protection.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">3 · A patient needs to download one private letter from S3. What is the best way?</p><button class="qopt" type="button">A · Check that it is theirs, then give a presigned link that lasts a few minutes</button><button class="qopt" type="button">B · Make the bucket public for an hour</button><button class="qopt" type="button">C · Send the patient an AWS access key</button><button class="qopt" type="button">D · Email every letter to every patient</button><p class="qwhy">The link opens one file for a short time. Remember that anyone who has the link can use it until it ends.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Developer - Associate exam guide, DVA-C03</span><span class="note">Tasks 2.1 and 2.2: tokens, roles, secrets, presigned URLs. Task 2.3, AI services, is only introduced; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">API Gateway: JWT authorizers and CORS</span><span class="note">What is checked, RSA only, answers to the browser; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Cognito, Lambda and S3 guides</span><span class="note">Tokens and sub, execution roles, Secrets Manager, link limits; read 2026-12-25</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Encryption, keys and certificates</span><span class="note">In the exam guide. Keys are introduced in Architect for Failure, session 5</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The patients, bookings and tokens are invented for teaching</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 4 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>Who are you?</b><span>Authentication. Let Cognito and API Gateway check it.</span></div><div class="cheat-item"><b>Is it yours?</b><span>Authorization. Only your code can check it.</span></div><div class="cheat-item"><b>sub</b><span>The patient ID, from the checked token. Never from the form.</span></div><div class="cheat-item"><b>One role each</b><span>A function gets only what it needs.</span></div><div class="cheat-item"><b>Presigned link</b><span>Whoever has it can use it. Keep it short.</span></div><div class="cheat-item"><b>CORS</b><span>Protects patients from other websites, not your API from scripts.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>Ship it, watch it, undo it. The app is ready for real patients. Next, you put it into one file that AWS can build, release a new version to a few patients first, and find a fault across three logs.</p></div>
+<footer class="pagefoot"><span>Session 4 of 6 · learn-aws-serverless-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="03-the-same-message-twice.html">← Prev: The same message, twice</a> &nbsp;·&nbsp; <a href="05-ship-it-watch-it-undo-it.html">Next: Ship it, watch it, undo it →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+START RequestId: r-001 Version: 7
+{"time": "08:00:00.040", "service": "booking", "version": 7, "request_id": "r-001", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-12T09:40"}
+{"time": "08:00:00.062", "service": "booking", "version": 7, "request_id": "r-001", "level": "INFO", "message": "message queued", "slot": "2027-01-12T09:40"}
+REPORT RequestId: r-001 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-002 Version: 7
+{"time": "08:00:23.040", "service": "booking", "version": 7, "request_id": "r-002", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-13T09:40"}
+{"time": "08:00:23.062", "service": "booking", "version": 7, "request_id": "r-002", "level": "INFO", "message": "message queued", "slot": "2027-01-13T09:40"}
+REPORT RequestId: r-002 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-003 Version: 7
+{"time": "08:00:46.040", "service": "booking", "version": 7, "request_id": "r-003", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-14T09:40"}
+{"time": "08:00:46.062", "service": "booking", "version": 7, "request_id": "r-003", "level": "INFO", "message": "message queued", "slot": "2027-01-14T09:40"}
+REPORT RequestId: r-003 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-004 Version: 7
+{"time": "08:01:09.040", "service": "booking", "version": 7, "request_id": "r-004", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-15T09:40"}
+{"time": "08:01:09.062", "service": "booking", "version": 7, "request_id": "r-004", "level": "INFO", "message": "message queued", "slot": "2027-01-15T09:40"}
+REPORT RequestId: r-004 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-005 Version: 7
+{"time": "08:01:32.040", "service": "booking", "version": 7, "request_id": "r-005", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-16T09:40"}
+{"time": "08:01:32.062", "service": "booking", "version": 7, "request_id": "r-005", "level": "INFO", "message": "message queued", "slot": "2027-01-16T09:40"}
+REPORT RequestId: r-005 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-006 Version: 7
+{"time": "08:01:55.040", "service": "booking", "version": 7, "request_id": "r-006", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-12T09:40"}
+{"time": "08:01:55.062", "service": "booking", "version": 7, "request_id": "r-006", "level": "INFO", "message": "message queued", "slot": "2027-01-12T09:40"}
+REPORT RequestId: r-006 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-007 Version: 7
+{"time": "08:02:18.040", "service": "booking", "version": 7, "request_id": "r-007", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-13T09:40"}
+{"time": "08:02:18.062", "service": "booking", "version": 7, "request_id": "r-007", "level": "INFO", "message": "message queued", "slot": "2027-01-13T09:40"}
+REPORT RequestId: r-007 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-008 Version: 7
+{"time": "08:02:41.040", "service": "booking", "version": 7, "request_id": "r-008", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-14T09:40"}
+{"time": "08:02:41.062", "service": "booking", "version": 7, "request_id": "r-008", "level": "INFO", "message": "message queued", "slot": "2027-01-14T09:40"}
+REPORT RequestId: r-008 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-009 Version: 7
+{"time": "08:03:04.040", "service": "booking", "version": 7, "request_id": "r-009", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-15T09:40"}
+{"time": "08:03:04.062", "service": "booking", "version": 7, "request_id": "r-009", "level": "INFO", "message": "message queued", "slot": "2027-01-15T09:40"}
+REPORT RequestId: r-009 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-010 Version: 7
+{"time": "08:03:27.040", "service": "booking", "version": 7, "request_id": "r-010", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-16T09:40"}
+{"time": "08:03:27.062", "service": "booking", "version": 7, "request_id": "r-010", "level": "INFO", "message": "message queued", "slot": "2027-01-16T09:40"}
+REPORT RequestId: r-010 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-011 Version: 7
+{"time": "08:03:50.040", "service": "booking", "version": 7, "request_id": "r-011", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-12T09:40"}
+{"time": "08:03:50.062", "service": "booking", "version": 7, "request_id": "r-011", "level": "INFO", "message": "message queued", "slot": "2027-01-12T09:40"}
+REPORT RequestId: r-011 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-012 Version: 7
+{"time": "08:04:13.040", "service": "booking", "version": 7, "request_id": "r-012", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-13T09:40"}
+{"time": "08:04:13.062", "service": "booking", "version": 7, "request_id": "r-012", "level": "INFO", "message": "message queued", "slot": "2027-01-13T09:40"}
+REPORT RequestId: r-012 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-013 Version: 7
+{"time": "08:04:36.040", "service": "booking", "version": 7, "request_id": "r-013", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-14T09:40"}
+{"time": "08:04:36.062", "service": "booking", "version": 7, "request_id": "r-013", "level": "INFO", "message": "message queued", "slot": "2027-01-14T09:40"}
+REPORT RequestId: r-013 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-014 Version: 7
+{"time": "08:04:59.040", "service": "booking", "version": 7, "request_id": "r-014", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-15T09:40"}
+{"time": "08:04:59.062", "service": "booking", "version": 7, "request_id": "r-014", "level": "INFO", "message": "message queued", "slot": "2027-01-15T09:40"}
+REPORT RequestId: r-014 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-015 Version: 7
+{"time": "08:05:22.040", "service": "booking", "version": 7, "request_id": "r-015", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-16T09:40"}
+{"time": "08:05:22.062", "service": "booking", "version": 7, "request_id": "r-015", "level": "INFO", "message": "message queued", "slot": "2027-01-16T09:40"}
+REPORT RequestId: r-015 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-016 Version: 7
+{"time": "08:05:45.040", "service": "booking", "version": 7, "request_id": "r-016", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-12T09:40"}
+{"time": "08:05:45.062", "service": "booking", "version": 7, "request_id": "r-016", "level": "INFO", "message": "message queued", "slot": "2027-01-12T09:40"}
+REPORT RequestId: r-016 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-017 Version: 7
+{"time": "08:06:08.040", "service": "booking", "version": 7, "request_id": "r-017", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-13T09:40"}
+{"time": "08:06:08.062", "service": "booking", "version": 7, "request_id": "r-017", "level": "INFO", "message": "message queued", "slot": "2027-01-13T09:40"}
+REPORT RequestId: r-017 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-018 Version: 7
+{"time": "08:06:31.040", "service": "booking", "version": 7, "request_id": "r-018", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-14T09:40"}
+{"time": "08:06:31.062", "service": "booking", "version": 7, "request_id": "r-018", "level": "INFO", "message": "message queued", "slot": "2027-01-14T09:40"}
+REPORT RequestId: r-018 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-019 Version: 7
+{"time": "08:06:54.040", "service": "booking", "version": 7, "request_id": "r-019", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-15T09:40"}
+{"time": "08:06:54.062", "service": "booking", "version": 7, "request_id": "r-019", "level": "INFO", "message": "message queued", "slot": "2027-01-15T09:40"}
+REPORT RequestId: r-019 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-020 Version: 7
+{"time": "08:07:17.040", "service": "booking", "version": 7, "request_id": "r-020", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-16T09:40"}
+{"time": "08:07:17.062", "service": "booking", "version": 7, "request_id": "r-020", "level": "INFO", "message": "message queued", "slot": "2027-01-16T09:40"}
+REPORT RequestId: r-020 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-021 Version: 7
+{"time": "08:07:40.040", "service": "booking", "version": 7, "request_id": "r-021", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-12T09:40"}
+{"time": "08:07:40.062", "service": "booking", "version": 7, "request_id": "r-021", "level": "INFO", "message": "message queued", "slot": "2027-01-12T09:40"}
+REPORT RequestId: r-021 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-022 Version: 7
+{"time": "08:08:03.040", "service": "booking", "version": 7, "request_id": "r-022", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-13T09:40"}
+{"time": "08:08:03.062", "service": "booking", "version": 7, "request_id": "r-022", "level": "INFO", "message": "message queued", "slot": "2027-01-13T09:40"}
+REPORT RequestId: r-022 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-023 Version: 7
+{"time": "08:08:26.040", "service": "booking", "version": 7, "request_id": "r-023", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-14T09:40"}
+{"time": "08:08:26.062", "service": "booking", "version": 7, "request_id": "r-023", "level": "INFO", "message": "message queued", "slot": "2027-01-14T09:40"}
+REPORT RequestId: r-023 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-024 Version: 8
+{"time": "08:08:49.040", "service": "booking", "version": 8, "request_id": "r-024", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-15T09:40"}
+{"time": "08:08:49.062", "service": "booking", "version": 8, "request_id": "r-024", "level": "INFO", "message": "message queued", "slot": "15/01/2027 09:40"}
+REPORT RequestId: r-024 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-025 Version: 7
+{"time": "08:09:12.040", "service": "booking", "version": 7, "request_id": "r-025", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-16T09:40"}
+{"time": "08:09:12.062", "service": "booking", "version": 7, "request_id": "r-025", "level": "INFO", "message": "message queued", "slot": "2027-01-16T09:40"}
+REPORT RequestId: r-025 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-026 Version: 7
+{"time": "08:09:35.040", "service": "booking", "version": 7, "request_id": "r-026", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-12T09:40"}
+{"time": "08:09:35.062", "service": "booking", "version": 7, "request_id": "r-026", "level": "INFO", "message": "message queued", "slot": "2027-01-12T09:40"}
+REPORT RequestId: r-026 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-027 Version: 7
+{"time": "08:09:58.040", "service": "booking", "version": 7, "request_id": "r-027", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-13T09:40"}
+{"time": "08:09:58.062", "service": "booking", "version": 7, "request_id": "r-027", "level": "INFO", "message": "message queued", "slot": "2027-01-13T09:40"}
+REPORT RequestId: r-027 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-028 Version: 8
+{"time": "08:10:21.040", "service": "booking", "version": 8, "request_id": "r-028", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-14T09:40"}
+{"time": "08:10:21.062", "service": "booking", "version": 8, "request_id": "r-028", "level": "INFO", "message": "message queued", "slot": "14/01/2027 09:40"}
+REPORT RequestId: r-028 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-029 Version: 7
+{"time": "08:10:44.040", "service": "booking", "version": 7, "request_id": "r-029", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-15T09:40"}
+{"time": "08:10:44.062", "service": "booking", "version": 7, "request_id": "r-029", "level": "INFO", "message": "message queued", "slot": "2027-01-15T09:40"}
+REPORT RequestId: r-029 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-030 Version: 7
+{"time": "08:11:07.040", "service": "booking", "version": 7, "request_id": "r-030", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-16T09:40"}
+{"time": "08:11:07.062", "service": "booking", "version": 7, "request_id": "r-030", "level": "INFO", "message": "message queued", "slot": "2027-01-16T09:40"}
+REPORT RequestId: r-030 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-031 Version: 7
+{"time": "08:11:30.040", "service": "booking", "version": 7, "request_id": "r-031", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-12T09:40"}
+{"time": "08:11:30.062", "service": "booking", "version": 7, "request_id": "r-031", "level": "INFO", "message": "message queued", "slot": "2027-01-12T09:40"}
+REPORT RequestId: r-031 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-032 Version: 7
+{"time": "08:11:53.040", "service": "booking", "version": 7, "request_id": "r-032", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-13T09:40"}
+{"time": "08:11:53.062", "service": "booking", "version": 7, "request_id": "r-032", "level": "INFO", "message": "message queued", "slot": "2027-01-13T09:40"}
+REPORT RequestId: r-032 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-033 Version: 7
+{"time": "08:12:16.040", "service": "booking", "version": 7, "request_id": "r-033", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-14T09:40"}
+{"time": "08:12:16.062", "service": "booking", "version": 7, "request_id": "r-033", "level": "INFO", "message": "message queued", "slot": "2027-01-14T09:40"}
+REPORT RequestId: r-033 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-034 Version: 8
+{"time": "08:12:39.040", "service": "booking", "version": 8, "request_id": "r-034", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-15T09:40"}
+{"time": "08:12:39.062", "service": "booking", "version": 8, "request_id": "r-034", "level": "INFO", "message": "message queued", "slot": "15/01/2027 09:40"}
+REPORT RequestId: r-034 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-035 Version: 7
+{"time": "08:13:02.040", "service": "booking", "version": 7, "request_id": "r-035", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-16T09:40"}
+{"time": "08:13:02.062", "service": "booking", "version": 7, "request_id": "r-035", "level": "INFO", "message": "message queued", "slot": "2027-01-16T09:40"}
+REPORT RequestId: r-035 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-036 Version: 7
+{"time": "08:13:25.040", "service": "booking", "version": 7, "request_id": "r-036", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-12T09:40"}
+{"time": "08:13:25.062", "service": "booking", "version": 7, "request_id": "r-036", "level": "INFO", "message": "message queued", "slot": "2027-01-12T09:40"}
+REPORT RequestId: r-036 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-037 Version: 7
+{"time": "08:13:48.040", "service": "booking", "version": 7, "request_id": "r-037", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-13T09:40"}
+{"time": "08:13:48.062", "service": "booking", "version": 7, "request_id": "r-037", "level": "INFO", "message": "message queued", "slot": "2027-01-13T09:40"}
+REPORT RequestId: r-037 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-038 Version: 8
+{"time": "08:14:11.040", "service": "booking", "version": 8, "request_id": "r-038", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-14T09:40"}
+{"time": "08:14:11.062", "service": "booking", "version": 8, "request_id": "r-038", "level": "INFO", "message": "message queued", "slot": "14/01/2027 09:40"}
+REPORT RequestId: r-038 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-039 Version: 7
+{"time": "08:14:34.040", "service": "booking", "version": 7, "request_id": "r-039", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-15T09:40"}
+{"time": "08:14:34.062", "service": "booking", "version": 7, "request_id": "r-039", "level": "INFO", "message": "message queued", "slot": "2027-01-15T09:40"}
+REPORT RequestId: r-039 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-040 Version: 7
+{"time": "08:14:57.040", "service": "booking", "version": 7, "request_id": "r-040", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-16T09:40"}
+{"time": "08:14:57.062", "service": "booking", "version": 7, "request_id": "r-040", "level": "INFO", "message": "message queued", "slot": "2027-01-16T09:40"}
+REPORT RequestId: r-040 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-041 Version: 7
+{"time": "08:15:20.040", "service": "booking", "version": 7, "request_id": "r-041", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-12T09:40"}
+{"time": "08:15:20.062", "service": "booking", "version": 7, "request_id": "r-041", "level": "INFO", "message": "message queued", "slot": "2027-01-12T09:40"}
+REPORT RequestId: r-041 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-042 Version: 7
+{"time": "08:15:43.040", "service": "booking", "version": 7, "request_id": "r-042", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-13T09:40"}
+{"time": "08:15:43.062", "service": "booking", "version": 7, "request_id": "r-042", "level": "INFO", "message": "message queued", "slot": "2027-01-13T09:40"}
+REPORT RequestId: r-042 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-043 Version: 7
+{"time": "08:16:06.040", "service": "booking", "version": 7, "request_id": "r-043", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-14T09:40"}
+{"time": "08:16:06.062", "service": "booking", "version": 7, "request_id": "r-043", "level": "INFO", "message": "message queued", "slot": "2027-01-14T09:40"}
+REPORT RequestId: r-043 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-044 Version: 8
+{"time": "08:16:29.040", "service": "booking", "version": 8, "request_id": "r-044", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-15T09:40"}
+{"time": "08:16:29.062", "service": "booking", "version": 8, "request_id": "r-044", "level": "INFO", "message": "message queued", "slot": "15/01/2027 09:40"}
+REPORT RequestId: r-044 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-045 Version: 7
+{"time": "08:16:52.040", "service": "booking", "version": 7, "request_id": "r-045", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-16T09:40"}
+{"time": "08:16:52.062", "service": "booking", "version": 7, "request_id": "r-045", "level": "INFO", "message": "message queued", "slot": "2027-01-16T09:40"}
+REPORT RequestId: r-045 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-046 Version: 7
+{"time": "08:17:15.040", "service": "booking", "version": 7, "request_id": "r-046", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-12T09:40"}
+{"time": "08:17:15.062", "service": "booking", "version": 7, "request_id": "r-046", "level": "INFO", "message": "message queued", "slot": "2027-01-12T09:40"}
+REPORT RequestId: r-046 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-047 Version: 7
+{"time": "08:17:38.040", "service": "booking", "version": 7, "request_id": "r-047", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-13T09:40"}
+{"time": "08:17:38.062", "service": "booking", "version": 7, "request_id": "r-047", "level": "INFO", "message": "message queued", "slot": "2027-01-13T09:40"}
+REPORT RequestId: r-047 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-048 Version: 8
+{"time": "08:18:01.040", "service": "booking", "version": 8, "request_id": "r-048", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-14T09:40"}
+{"time": "08:18:01.062", "service": "booking", "version": 8, "request_id": "r-048", "level": "INFO", "message": "message queued", "slot": "14/01/2027 09:40"}
+REPORT RequestId: r-048 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-049 Version: 7
+{"time": "08:18:24.040", "service": "booking", "version": 7, "request_id": "r-049", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-15T09:40"}
+{"time": "08:18:24.062", "service": "booking", "version": 7, "request_id": "r-049", "level": "INFO", "message": "message queued", "slot": "2027-01-15T09:40"}
+REPORT RequestId: r-049 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-050 Version: 7
+{"time": "08:18:47.040", "service": "booking", "version": 7, "request_id": "r-050", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-16T09:40"}
+{"time": "08:18:47.062", "service": "booking", "version": 7, "request_id": "r-050", "level": "INFO", "message": "message queued", "slot": "2027-01-16T09:40"}
+REPORT RequestId: r-050 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-051 Version: 7
+{"time": "08:19:10.040", "service": "booking", "version": 7, "request_id": "r-051", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-12T09:40"}
+{"time": "08:19:10.062", "service": "booking", "version": 7, "request_id": "r-051", "level": "INFO", "message": "message queued", "slot": "2027-01-12T09:40"}
+REPORT RequestId: r-051 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-052 Version: 7
+{"time": "08:19:33.040", "service": "booking", "version": 7, "request_id": "r-052", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-13T09:40"}
+{"time": "08:19:33.062", "service": "booking", "version": 7, "request_id": "r-052", "level": "INFO", "message": "message queued", "slot": "2027-01-13T09:40"}
+REPORT RequestId: r-052 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-053 Version: 7
+{"time": "08:19:56.040", "service": "booking", "version": 7, "request_id": "r-053", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-14T09:40"}
+{"time": "08:19:56.062", "service": "booking", "version": 7, "request_id": "r-053", "level": "INFO", "message": "message queued", "slot": "2027-01-14T09:40"}
+REPORT RequestId: r-053 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-054 Version: 8
+{"time": "08:20:19.040", "service": "booking", "version": 8, "request_id": "r-054", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-15T09:40"}
+{"time": "08:20:19.062", "service": "booking", "version": 8, "request_id": "r-054", "level": "INFO", "message": "message queued", "slot": "15/01/2027 09:40"}
+REPORT RequestId: r-054 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-055 Version: 7
+{"time": "08:20:42.040", "service": "booking", "version": 7, "request_id": "r-055", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-16T09:40"}
+{"time": "08:20:42.062", "service": "booking", "version": 7, "request_id": "r-055", "level": "INFO", "message": "message queued", "slot": "2027-01-16T09:40"}
+REPORT RequestId: r-055 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-056 Version: 7
+{"time": "08:21:05.040", "service": "booking", "version": 7, "request_id": "r-056", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-12T09:40"}
+{"time": "08:21:05.062", "service": "booking", "version": 7, "request_id": "r-056", "level": "INFO", "message": "message queued", "slot": "2027-01-12T09:40"}
+REPORT RequestId: r-056 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-057 Version: 7
+{"time": "08:21:28.040", "service": "booking", "version": 7, "request_id": "r-057", "level": "INFO", "message": "booking saved", "clinic": "Harbour Street", "slot": "2027-01-13T09:40"}
+{"time": "08:21:28.062", "service": "booking", "version": 7, "request_id": "r-057", "level": "INFO", "message": "message queued", "slot": "2027-01-13T09:40"}
+REPORT RequestId: r-057 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-058 Version: 8
+{"time": "08:21:51.040", "service": "booking", "version": 8, "request_id": "r-058", "level": "INFO", "message": "booking saved", "clinic": "Mill Lane", "slot": "2027-01-14T09:40"}
+{"time": "08:21:51.062", "service": "booking", "version": 8, "request_id": "r-058", "level": "INFO", "message": "message queued", "slot": "14/01/2027 09:40"}
+REPORT RequestId: r-058 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-059 Version: 7
+{"time": "08:22:14.040", "service": "booking", "version": 7, "request_id": "r-059", "level": "INFO", "message": "booking saved", "clinic": "Orchard Road", "slot": "2027-01-15T09:40"}
+{"time": "08:22:14.062", "service": "booking", "version": 7, "request_id": "r-059", "level": "INFO", "message": "message queued", "slot": "2027-01-15T09:40"}
+REPORT RequestId: r-059 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB
+START RequestId: r-060 Version: 7
+{"time": "08:22:37.040", "service": "booking", "version": 7, "request_id": "r-060", "level": "INFO", "message": "booking saved", "clinic": "Station View", "slot": "2027-01-16T09:40"}
+{"time": "08:22:37.062", "service": "booking", "version": 7, "request_id": "r-060", "level": "INFO", "message": "message queued", "slot": "2027-01-16T09:40"}
+REPORT RequestId: r-060 Duration: 61.20 ms Billed Duration: 62 ms Memory Size: 1024 MB

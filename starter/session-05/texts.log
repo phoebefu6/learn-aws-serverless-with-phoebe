@@ -1,0 +1,61 @@
+{"time": "08:00:02.000", "service": "texts", "version": 4, "request_id": "r-001", "level": "INFO", "message": "text sent"}
+{"time": "08:00:25.000", "service": "texts", "version": 4, "request_id": "r-002", "level": "INFO", "message": "text sent"}
+{"time": "08:00:48.000", "service": "texts", "version": 4, "request_id": "r-003", "level": "INFO", "message": "text sent"}
+{"time": "08:01:11.000", "service": "texts", "version": 4, "request_id": "r-004", "level": "INFO", "message": "text sent"}
+{"time": "08:01:34.000", "service": "texts", "version": 4, "request_id": "r-005", "level": "INFO", "message": "text sent"}
+{"time": "08:01:57.000", "service": "texts", "version": 4, "request_id": "r-006", "level": "INFO", "message": "text sent"}
+{"time": "08:02:20.000", "service": "texts", "version": 4, "request_id": "r-007", "level": "INFO", "message": "text sent"}
+{"time": "08:02:43.000", "service": "texts", "version": 4, "request_id": "r-008", "level": "INFO", "message": "text sent"}
+{"time": "08:03:06.000", "service": "texts", "version": 4, "request_id": "r-009", "level": "INFO", "message": "text sent"}
+{"time": "08:03:29.000", "service": "texts", "version": 4, "request_id": "r-010", "level": "INFO", "message": "text sent"}
+{"time": "08:03:52.000", "service": "texts", "version": 4, "request_id": "r-011", "level": "INFO", "message": "text sent"}
+{"time": "08:04:15.000", "service": "texts", "version": 4, "request_id": "r-012", "level": "WARN", "message": "text company is busy, will try again"}
+{"time": "08:04:45.000", "service": "texts", "version": 4, "request_id": "r-012", "level": "INFO", "message": "text sent"}
+{"time": "08:04:38.000", "service": "texts", "version": 4, "request_id": "r-013", "level": "INFO", "message": "text sent"}
+{"time": "08:05:01.000", "service": "texts", "version": 4, "request_id": "r-014", "level": "INFO", "message": "text sent"}
+{"time": "08:05:24.000", "service": "texts", "version": 4, "request_id": "r-015", "level": "INFO", "message": "text sent"}
+{"time": "08:05:47.000", "service": "texts", "version": 4, "request_id": "r-016", "level": "INFO", "message": "text sent"}
+{"time": "08:06:10.000", "service": "texts", "version": 4, "request_id": "r-017", "level": "INFO", "message": "text sent"}
+{"time": "08:06:33.000", "service": "texts", "version": 4, "request_id": "r-018", "level": "INFO", "message": "text sent"}
+{"time": "08:06:56.000", "service": "texts", "version": 4, "request_id": "r-019", "level": "INFO", "message": "text sent"}
+{"time": "08:07:19.000", "service": "texts", "version": 4, "request_id": "r-020", "level": "INFO", "message": "text sent"}
+{"time": "08:07:42.000", "service": "texts", "version": 4, "request_id": "r-021", "level": "INFO", "message": "text sent"}
+{"time": "08:08:05.000", "service": "texts", "version": 4, "request_id": "r-022", "level": "INFO", "message": "text sent"}
+{"time": "08:08:28.000", "service": "texts", "version": 4, "request_id": "r-023", "level": "INFO", "message": "text sent"}
+{"time": "08:08:51.000", "service": "texts", "version": 4, "request_id": "r-024", "level": "ERROR", "message": "cannot read slot '15/01/2027 09:40'"}
+{"time": "08:09:14.000", "service": "texts", "version": 4, "request_id": "r-025", "level": "INFO", "message": "text sent"}
+{"time": "08:09:37.000", "service": "texts", "version": 4, "request_id": "r-026", "level": "INFO", "message": "text sent"}
+{"time": "08:10:00.000", "service": "texts", "version": 4, "request_id": "r-027", "level": "INFO", "message": "text sent"}
+{"time": "08:10:23.000", "service": "texts", "version": 4, "request_id": "r-028", "level": "ERROR", "message": "cannot read slot '14/01/2027 09:40'"}
+{"time": "08:10:46.000", "service": "texts", "version": 4, "request_id": "r-029", "level": "INFO", "message": "text sent"}
+{"time": "08:11:09.000", "service": "texts", "version": 4, "request_id": "r-030", "level": "INFO", "message": "text sent"}
+{"time": "08:11:32.000", "service": "texts", "version": 4, "request_id": "r-031", "level": "INFO", "message": "text sent"}
+{"time": "08:11:55.000", "service": "texts", "version": 4, "request_id": "r-032", "level": "INFO", "message": "text sent"}
+{"time": "08:12:18.000", "service": "texts", "version": 4, "request_id": "r-033", "level": "INFO", "message": "text sent"}
+{"time": "08:12:41.000", "service": "texts", "version": 4, "request_id": "r-034", "level": "ERROR", "message": "cannot read slot '15/01/2027 09:40'"}
+{"time": "08:13:04.000", "service": "texts", "version": 4, "request_id": "r-035", "level": "INFO", "message": "text sent"}
+{"time": "08:13:27.000", "service": "texts", "version": 4, "request_id": "r-036", "level": "INFO", "message": "text sent"}
+{"time": "08:13:50.000", "service": "texts", "version": 4, "request_id": "r-037", "level": "INFO", "message": "text sent"}
+{"time": "08:14:13.000", "service": "texts", "version": 4, "request_id": "r-038", "level": "ERROR", "message": "cannot read slot '14/01/2027 09:40'"}
+{"time": "08:14:36.000", "service": "texts", "version": 4, "request_id": "r-039", "level": "INFO", "message": "text sent"}
+{"time": "08:14:59.000", "service": "texts", "version": 4, "request_id": "r-040", "level": "INFO", "message": "text sent"}
+{"time": "08:15:22.000", "service": "texts", "version": 4, "request_id": "r-041", "level": "INFO", "message": "text sent"}
+{"time": "08:15:45.000", "service": "texts", "version": 4, "request_id": "r-042", "level": "INFO", "message": "text sent"}
+{"time": "08:16:08.000", "service": "texts", "version": 4, "request_id": "r-043", "level": "INFO", "message": "text sent"}
+{"time": "08:16:31.000", "service": "texts", "version": 4, "request_id": "r-044", "level": "ERROR", "message": "cannot read slot '15/01/2027 09:40'"}
+{"time": "08:16:54.000", "service": "texts", "version": 4, "request_id": "r-045", "level": "INFO", "message": "text sent"}
+{"time": "08:17:17.000", "service": "texts", "version": 4, "request_id": "r-046", "level": "INFO", "message": "text sent"}
+{"time": "08:17:40.000", "service": "texts", "version": 4, "request_id": "r-047", "level": "INFO", "message": "text sent"}
+{"time": "08:18:03.000", "service": "texts", "version": 4, "request_id": "r-048", "level": "ERROR", "message": "cannot read slot '14/01/2027 09:40'"}
+{"time": "08:18:26.000", "service": "texts", "version": 4, "request_id": "r-049", "level": "INFO", "message": "text sent"}
+{"time": "08:18:49.000", "service": "texts", "version": 4, "request_id": "r-050", "level": "INFO", "message": "text sent"}
+{"time": "08:19:12.000", "service": "texts", "version": 4, "request_id": "r-051", "level": "INFO", "message": "text sent"}
+{"time": "08:19:35.000", "service": "texts", "version": 4, "request_id": "r-052", "level": "INFO", "message": "text sent"}
+{"time": "08:19:58.000", "service": "texts", "version": 4, "request_id": "r-053", "level": "INFO", "message": "text sent"}
+{"time": "08:20:21.000", "service": "texts", "version": 4, "request_id": "r-054", "level": "ERROR", "message": "cannot read slot '15/01/2027 09:40'"}
+{"time": "08:20:44.000", "service": "texts", "version": 4, "request_id": "r-055", "level": "INFO", "message": "text sent"}
+{"time": "08:21:07.000", "service": "texts", "version": 4, "request_id": "r-056", "level": "INFO", "message": "text sent"}
+{"time": "08:21:30.000", "service": "texts", "version": 4, "request_id": "r-057", "level": "INFO", "message": "text sent"}
+{"time": "08:21:53.000", "service": "texts", "version": 4, "request_id": "r-058", "level": "ERROR", "message": "cannot read slot '14/01/2027 09:40'"}
+{"time": "08:22:16.000", "service": "texts", "version": 4, "request_id": "r-059", "level": "INFO", "message": "text sent"}
+{"time": "08:22:39.000", "service": "texts", "version": 4, "request_id": "r-060", "level": "INFO", "message": "text sent"}

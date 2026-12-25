@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 3 of 6. Queues, topics and events, sending each text once when messages repeat, and failing one message without failing the whole batch. Ends with a 25-minute Python drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The same message, twice - learn aws serverless with phoebe">
+<meta property="og:description" content="Session 3 of 6. Queues, topics and events, sending each text once when messages repeat, and failing one message without failing the whole batch. Ends with a 25-minute Python drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-aws-serverless-with-phoebe/courses/03-the-same-message-twice.html">
+<!-- social:end -->
+<title>Session 3 · The same message, twice - learn aws serverless with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-aws-serverless-with-phoebe</a> / Session 3 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">Serverless and Event-Driven Apps with Phoebe · Session 3 of 6</div>
+<h1>The same message, <span class="accent">twice</span></h1>
+<p class="sub">One patient gets two texts, and another gets none. This session shows how to pass work on through a queue, expect repeats, and make sure one bad message does not stop the rest.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Pass on, repeat, fail one</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">Monday, 8:10. Mrs Okafor books an appointment and gets the same text twice, so she calls to ask whether she has two appointments. Mr Lind booked at the same time and got no text at all. The booking table is correct for both of them. The problem is between the booking and the text.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> A tested Python function that sends each text once, and puts the messages it cannot handle where a person will see them.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers event-driven patterns with SQS, SNS and EventBridge</span><h2>Pass it on, do not wait</h2><span class="tag concept">4 min live</span></div>
+<p class="lede">The booking function should not call the text company itself. If that company is slow, the patient waits. Instead, the function saves the booking, leaves a message, and answers. Another function sends the text.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three ways to pass a message on. A queue gives each message to one worker. A topic gives a copy to every subscriber. An event bus reads the event and uses rules to choose who gets it.">
+<defs><filter id="saSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="saAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.saH{font:800 13px Inter,sans-serif;fill:#1B2038}.saS{font:400 12px Inter,sans-serif;fill:#1B2038}.saA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#saSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="62" width="150" height="50" rx="10" fill="#FFFFFF"/><rect x="30" y="142" width="150" height="50" rx="10" fill="#FFFFFF"/><rect x="30" y="222" width="150" height="50" rx="10" fill="#FFFFFF"/><rect x="300" y="62" width="170" height="50" rx="10" fill="#86DDB8"/><rect x="300" y="142" width="170" height="50" rx="10" fill="#86DDB8"/><rect x="300" y="222" width="170" height="50" rx="10" fill="#86DDB8"/><path d="M184 87 L295 87" marker-end="url(#saAr)"/><path d="M184 167 L295 167" marker-end="url(#saAr)"/><path d="M184 247 L295 247" marker-end="url(#saAr)"/><rect x="620" y="62" width="230" height="50" rx="10" fill="#FFFFFF"/><rect x="620" y="134" width="230" height="30" rx="10" fill="#FFFFFF"/><rect x="620" y="170" width="230" height="30" rx="10" fill="#FFFFFF"/><rect x="620" y="214" width="230" height="30" rx="10" fill="#FFFFFF"/><rect x="620" y="250" width="230" height="30" rx="10" fill="#FFFFFF"/><path d="M474 87 L615 87" marker-end="url(#saAr)"/><path d="M474 160 L615 149" marker-end="url(#saAr)"/><path d="M474 172 L615 185" marker-end="url(#saAr)"/><path d="M474 240 L615 229" marker-end="url(#saAr)"/><path d="M474 254 L615 265" marker-end="url(#saAr)" stroke-dasharray="7 6"/></g>
+<text class="saA" x="30" y="44">SOMETHING HAPPENED</text><text class="saA" x="300" y="44">PASSED ON BY</text><text class="saA" x="620" y="44">WHO GETS IT</text><text class="saH" x="46" y="92">Booked</text><text class="saH" x="46" y="172">Booked</text><text class="saH" x="46" y="252">Booked</text><text class="saH" x="316" y="84">SQS queue</text><text class="saS" x="316" y="103">keeps it until done</text><text class="saH" x="316" y="164">SNS topic</text><text class="saS" x="316" y="183">copies it</text><text class="saH" x="316" y="244">EventBridge</text><text class="saS" x="316" y="263">follows rules</text><text class="saS" x="636" y="92">one worker: text function</text><text class="saS" x="636" y="154">text function</text><text class="saS" x="636" y="190">reports function</text><text class="saS" x="636" y="234">only bookings: text function</text><text class="saS" x="636" y="270">only cancellations: waiting list</text></svg><figcaption>🔍 Click to zoom - first ask who needs to know, then choose</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>Which one?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Ask</th><th>Choose</th></tr><tr><td><strong>One job, done by one worker, and nothing may get lost</strong></td><td>SQS, a queue</td></tr><tr><td><strong>Several systems each need a copy</strong></td><td>SNS, a topic, often with one queue behind it for each system</td></tr><tr><td><strong>Different events go to different places, and the list will grow</strong></td><td>EventBridge, an event bus with rules</td></tr></table><p>Brackenhall has one job, sending texts, so it needs only a queue. Start there. Add a topic when a second system asks for the same news.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Why queues hold up on Mondays<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p><a href="https://phoebefu6.github.io/learn-aws-architect-with-phoebe/">Architect for Failure ↗</a>, session 4, shows how a queue lets a slow part be slow. This session writes the code that reads from it.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>When nobody takes the event<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>EventBridge keeps trying to deliver an event for 24 hours and up to 185 times by default. After that, the event is dropped. Give each rule a dead-letter queue, so that a dropped event is kept and somebody can see it.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers idempotent code</span><h2>Expect it twice</h2><span class="tag concept">6 min live</span></div>
+<p class="lede">SQS and Lambda promise that a message is handled at least once. They do not promise only once. The same message can come back after a time-out, a crash, or a retry. Code that gives the same result for one copy or five is called <strong>idempotent</strong>.</p>
+<p><strong>Try it.</strong> 600 patients book between 8:00 and 8:20, most of them in the first minutes. Find a setting with no double texts and almost nobody missed. You do not need the most workers.</p>
+<div class="lp-box" id="spike-lab"></div>
+<p>With 6 workers, 3 tries and a check, one text is not sent, nobody gets two, and the longest wait is 3 minutes. With 12 workers, 38 are not sent, because the text company refuses calls above its limit.</p>
+<details class="card"><summary><span class="mode live">Live</span>Choose the right key<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>To notice a repeat, save a key for each text you send, with a conditional write from session 2. Everything depends on the key:</p><table class="clean"><tr><th>Key</th><th>What goes wrong</th></tr><tr><td><strong>The queue's message ID</strong></td><td>If the booking function sends the message again, it gets a new ID, and the patient gets two texts</td></tr><tr><td><strong>The phone number</strong></td><td>The reminder looks like a repeat of the first text, and is never sent</td></tr><tr><td><strong>Booking + kind of text</strong></td><td>Nothing. One key for each text the patient should get</td></tr></table></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Save the key first, or send first?<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p><strong>Send first, then save.</strong> If the function stops in between, the text goes out again.</p><p><strong>Save first, then send.</strong> If the function stops in between, the text is never sent.</p><p>There is no perfect order, because the text company is outside your database. For a text, choose save first, and remove the key when sending fails. For a payment, also give the payment company your key, so that it can refuse the repeat.</p><p>AWS's guide points to Powertools for AWS Lambda, a library that does this for you. Write it once by hand, so that you know what it does.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>What about a FIFO queue?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>A FIFO queue keeps messages in order, and ignores a message that is sent again within 5 minutes. That helps with double sending. It does not help if your function sends the text and then stops before it finishes. You still need your own check.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers batches, retries and dead-letter queues</span><h2>Fail one, not all</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">Lambda takes messages from the queue in batches, up to 10 at once by default. If one message is broken and your function raises an error, the whole batch counts as failed. Then nine good messages come back too.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lambda takes three messages from the queue. Message 1 and message 2 work. Message 3 is broken. If the function reports only message 3, only message 3 comes back. After several failures it moves to a dead-letter queue, where a person looks at it.">
+<defs><filter id="sbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="sbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.sbH{font:800 13px Inter,sans-serif;fill:#1B2038}.sbS{font:400 12px Inter,sans-serif;fill:#1B2038}.sbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#sbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="92" width="150" height="90" rx="10" fill="#C3CCEA"/><rect x="290" y="56" width="220" height="50" rx="10" fill="#86DDB8"/><rect x="290" y="112" width="220" height="50" rx="10" fill="#86DDB8"/><rect x="290" y="168" width="220" height="50" rx="10" fill="#FFFFFF"/><path d="M184 136 L285 136" marker-end="url(#sbAr)"/><rect x="640" y="168" width="210" height="50" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><path d="M514 193 L635 193" marker-end="url(#sbAr)"/><path d="M400 222 C400 262 105 262 105 187" marker-end="url(#sbAr)" stroke-dasharray="7 6"/></g>
+<text class="sbA" x="30" y="76">QUEUE</text><text class="sbH" x="46" y="130">3 messages</text><text class="sbS" x="46" y="152">in one batch</text><text class="sbA" x="290" y="42">TEXT FUNCTION</text><text class="sbH" x="306" y="86">1: text sent</text><text class="sbH" x="306" y="142">2: text sent</text><text class="sbH" x="306" y="198">3: broken</text><text class="sbH" x="656" y="190">Dead-letter queue</text><text class="sbS" x="656" y="208">a person looks at it</text><text class="sbS" x="520" y="180">after 5 failures</text><text class="sbS" x="190" y="280">only message 3 comes back</text></svg><figcaption>🔍 Click to zoom - report the one that failed, and the others are finished</figcaption></figure>
+<details class="card"><summary><span class="mode live">Live</span>Three settings that go together<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Setting</th><th>Choose</th><th>Why</th></tr><tr><td><strong>Report failures one by one</strong></td><td>Turn on ReportBatchItemFailures</td><td>Only the broken message comes back</td></tr><tr><td><strong>Visibility timeout</strong></td><td>At least six times the function's time limit</td><td>The message stays hidden while you work and retry</td></tr><tr><td><strong>Tries before the dead-letter queue</strong></td><td>At least 5</td><td>One bad minute at the text company should not end it</td></tr></table><p>These are AWS's own recommendations for a queue that Lambda reads.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Somebody must look<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>A dead-letter queue is only useful if someone reads it. Set an alarm for the first message in it, and write down who gets the alarm and what they do.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Protect the slower side<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Lambda can start more copies than the text company can handle. Set a <strong>maximum concurrency</strong> on the queue, from 2 to 1,000, so that the queue waits and the text company does not refuse you.</p></div></details></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Send each text once</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">The queue delivers nine messages. Some are repeats, one is broken, and the text company is busy for one patient. Six different texts should go out. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="3" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Look before you code (3 min).</strong> Open <code>starter/session-03/messages.json</code>. Mark the repeats. Notice that B-101 appears three times, but one of them is a reminder. Then read the short file <code>world.py</code>.</p><div class="prompt-box good"><span class="label">★ One record from the queue</span>{"messageId": "m-01",
+ "body": "{\"booking_id\": \"B-101\", \"kind\": \"booked\", \"phone\": \"555-0101\"}"}</div></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-03
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> The hardest one is <code>send_once</code>. Think about the busy text company: if you keep the key after a failure, that patient never hears from you.</p><div class="prompt-box good"><span class="label">★ The five functions</span>read_message(record)                the message, or an error if it is broken
+text_key(message)                   the same for every copy of one text
+send_once(message, seen, company)   send, or skip a repeat
+handle_batch(event, seen, company)  try all, report only the failures
+drain(records, seen, company)       give the failures back, up to 3 times</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code>. The last text went out later than the others. Why?</p><div class="prompt-box good"><span class="label">★ What you should see</span>Delivered by the queue   9
+Texts sent               6
+Sent twice               0
+For a person to look at  m-04
+
+555-0101  booked
+555-0102  booked
+555-0101  reminder
+555-0105  booked
+555-0106  booked
+555-0104  booked</div></div><div class="step"><p><strong>Call Mrs Okafor and Mr Lind (3 min).</strong> Out loud, without technical words: what went wrong for each of them, and why it will not happen again? Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good answer.</strong> "Mrs Okafor, you have one appointment. Our system sent your message twice by mistake, and it now remembers what it has sent. Mr Lind, your booking was safe the whole time. The text company was busy and we did not try again. Now we do, and if it still fails, one of us calls you."</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def read_message(record: dict) -&gt; dict:
+    """The message inside a queue record. Raise ValueError if it is not JSON, or if a part is missing.
+
+    A message needs booking_id, kind and phone.
+    """
+    message = json.loads(record["body"])
+    if not isinstance(message, dict) or not {"booking_id", "kind", "phone"} &lt;= set(message):
+        raise ValueError("booking_id, kind and phone are required")
+    return message
+
+
+def text_key(message: dict) -&gt; str:
+    """The same for every copy of one text, and different for a different text: "B-101:booked" """
+    return f"{message['booking_id']}:{message['kind']}"
+
+
+def send_once(message: dict, seen: Seen, company: TextCompany) -&gt; bool:
+    """Send the text unless it was sent before. True if sent now, False if skipped.
+
+    Save the key first, then send. If sending fails, remove the key, so that a later try is not skipped,
+    and let the error continue.
+    """
+    key = text_key(message)
+    if not seen.add(key):
+        return False
+    try:
+        company.send(message["phone"], message["kind"])
+    except Exception:
+        seen.remove(key)
+        raise
+    return True
+
+
+def handle_batch(event: dict, seen: Seen, company: TextCompany) -&gt; dict:
+    """Try every record. Report only the ones that failed, in the shape Lambda expects:
+
+    {"batchItemFailures": [{"itemIdentifier": "m-04"}]}
+    """
+    failed = []
+    for record in event["Records"]:
+        try:
+            send_once(read_message(record), seen, company)
+        except Exception:
+            failed.append({"itemIdentifier": record["messageId"]})
+    return {"batchItemFailures": failed}
+
+
+def drain(records: list[dict], seen: Seen, company: TextCompany, most_tries: int = 3) -&gt; list[str]:
+    """Play the queue. Give the batch to handle_batch, then give back only the failed records, up to most_tries times.
+
+    Return the messageIds that still fail. On AWS they go to the dead-letter queue.
+    """
+    for _ in range(most_tries):
+        answer = handle_batch({"Records": records}, seen, company)
+        failed = {f["itemIdentifier"] for f in answer["batchItemFailures"]}
+        records = [r for r in records if r["messageId"] in failed]
+        if not records:
+            break
+    return [r["messageId"] for r in records]</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: keys do not need to live forever<span class="mini">6 min</span><span class="caret">▶</span></summary><div class="body"><p>The memory for keys grows with every text. In DynamoDB you can give each key an expiry time, as in session 2. How long should it be?</p><p>It must be longer than the longest time a message can come back. SQS keeps a message for up to 14 days, so a few days is safe only if your queue keeps messages for less than that. Write down your choice and the reason.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 4</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Check which key it uses, and what happens to the key when sending fails.</li><li><strong>List three actions at work</strong> that would be bad to do twice: a payment, an email, an order. Write the key you would use for each.</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 3 in your passport.</p><div class="quiz-q" data-answer="3"><p class="qtext">1 · A Lambda function reads orders from SQS and charges a card. Some customers are charged twice. What fixes the cause?</p><button class="qopt" type="button">A · A larger batch size</button><button class="qopt" type="button">B · More memory for the function</button><button class="qopt" type="button">C · A shorter visibility timeout</button><button class="qopt" type="button">D · Save the order's ID with a conditional write, and skip repeats</button><p class="qwhy">A message can be delivered more than once, so the function must notice a repeat. A shorter visibility timeout would make repeats more common.</p></div><div class="quiz-q" data-answer="1"><p class="qtext">2 · One broken message makes a batch of ten fail again and again. What should you do?</p><button class="qopt" type="button">A · Set the batch size to 10,000</button><button class="qopt" type="button">B · Report failed items one by one, and add a dead-letter queue</button><button class="qopt" type="button">C · Delete the queue and start again</button><button class="qopt" type="button">D · Catch every error and report success</button><p class="qwhy">Then only the broken message returns, and after a few tries it moves aside for a person. Reporting success would hide the problem and lose the message.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">3 · A booking must reach the text system, the reports system and the waiting list. Each needs its own copy. What fits best?</p><button class="qopt" type="button">A · An SNS topic with one SQS queue for each system</button><button class="qopt" type="button">B · One SQS queue that all three read</button><button class="qopt" type="button">C · One function that calls all three in turn</button><button class="qopt" type="button">D · A larger Lambda function</button><p class="qwhy">A topic copies the message, and each queue protects one system from the others. With one shared queue, each message would reach only one of the three.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Developer - Associate exam guide, DVA-C03</span><span class="note">Tasks 1.1, 1.2 and 4.3: event-driven patterns, retries, dead-letter queues, concurrency; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Lambda guide: SQS, scaling, best practices</span><span class="note">At least once, batches, partial failures, six times the time limit, idempotent code; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">SQS, SNS and EventBridge guides</span><span class="note">FIFO's 5 minutes, topics that copy to queues, 24 hours and 185 tries; read 2026-12-25</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Streaming data with Kinesis</span><span class="note">Named in the exam guide. Taught later in this series</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The messages, failure rates and speeds are invented for teaching</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 3 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>Queue, topic, bus</b><span>One worker, a copy for everyone, or rules that choose.</span></div><div class="cheat-item"><b>At least once</b><span>Expect every message twice, and give the same result.</span></div><div class="cheat-item"><b>The key</b><span>Booking + kind of text. Not the queue's message ID.</span></div><div class="cheat-item"><b>If sending fails</b><span>Remove the key, or the next try is skipped.</span></div><div class="cheat-item"><b>Report failures</b><span>One by one, so good messages do not come back.</span></div><div class="cheat-item"><b>Dead-letter queue</b><span>With an alarm, and a person who looks.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>Who is asking? Bookings and texts now work. But anyone on the internet can still call your function. Next, patients sign in, and each one sees only their own bookings.</p></div>
+<footer class="pagefoot"><span>Session 3 of 6 · learn-aws-serverless-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="02-a-table-that-never-double-books.html">← Prev: A table that never double-books</a> &nbsp;·&nbsp; <a href="04-who-is-asking.html">Next: Who is asking? →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

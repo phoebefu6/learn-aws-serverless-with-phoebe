@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 6 of 6. Several steps in different systems, retries, undo steps and waiting for a person. Ends with a 60-minute live build from a customer's request to a working demo.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Many steps, one booking - learn aws serverless with phoebe">
+<meta property="og:description" content="Session 6 of 6. Several steps in different systems, retries, undo steps and waiting for a person. Ends with a 60-minute live build from a customer's request to a working demo.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-aws-serverless-with-phoebe/courses/06-many-steps-one-booking.html">
+<!-- social:end -->
+<title>Session 6 · Many steps, one booking - learn aws serverless with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-aws-serverless-with-phoebe</a> / Session 6 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">Serverless and Event-Driven Apps with Phoebe · Session 6 of 6</div>
+<h1>Many steps, <span class="accent">one booking</span></h1>
+<p class="sub">A room, a scanner, a deposit and a text: all of them, or none of them. This session shows how to undo what was already done, and ends with a 60-minute live build from a customer's request.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">80 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Undo, retry, wait</span><span class="a3" style="flex:12.0">15-75 · Live build</span><span class="a4" style="flex:1.2">75-80 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">The director writes about scans. "We must hold the room and the scanner together. We take a deposit. Last month somebody paid the deposit and there was no scanner free, and it took us two weeks to notice. That must not happen again. Can you show me something on Thursday?"</p><div class="callout win"><p><strong>★ What you walk out with.</strong> A working demo that you built from a customer's request in an hour, with tests, and a clear answer to what happens when a step fails.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers work that takes several steps</span><h2>All of it, or none of it</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">In session 2, one table could do several writes together. Here the room, the scanner and the card payment are three different systems. No database can undo all three. So for each step, write a second one that undoes it. This is called the <strong>saga pattern</strong>.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps in a row: hold the room, hold the scanner, take the deposit, send the text. If the deposit fails, the scanner is released, then the room. If an undo fails, a person is told.">
+<defs><filter id="saSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="saAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.saH{font:800 13px Inter,sans-serif;fill:#1B2038}.saS{font:400 12px Inter,sans-serif;fill:#1B2038}.saA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#saSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="60" width="170" height="60" rx="10" fill="#86DDB8"/><rect x="240" y="60" width="170" height="60" rx="10" fill="#86DDB8"/><rect x="450" y="60" width="170" height="60" rx="10" fill="#C3CCEA"/><rect x="660" y="60" width="170" height="60" rx="10" fill="#FFFFFF"/><path d="M204 90 L235 90" marker-end="url(#saAr)"/><path d="M414 90 L445 90" marker-end="url(#saAr)"/><path d="M624 90 L655 90" marker-end="url(#saAr)"/><rect x="240" y="190" width="170" height="54" rx="10" fill="#FFFFFF"/><rect x="30" y="190" width="170" height="54" rx="10" fill="#FFFFFF"/><path d="M535 124 L535 216 L415 216" marker-end="url(#saAr)" stroke-dasharray="7 6"/><path d="M236 216 L205 216" marker-end="url(#saAr)" stroke-dasharray="7 6"/><rect x="660" y="190" width="190" height="54" rx="10" fill="#E6F8F0"/></g>
+<text class="saA" x="30" y="44">DO</text><text class="saH" x="46" y="86">Hold the room</text><text class="saS" x="46" y="106">step 1</text><text class="saH" x="256" y="86">Hold the scanner</text><text class="saS" x="256" y="106">step 2</text><text class="saH" x="466" y="86">Take the deposit</text><text class="saS" x="466" y="106">step 3: refused</text><text class="saH" x="676" y="86">Send the text</text><text class="saS" x="676" y="106">never starts</text><text class="saA" x="30" y="178">UNDO, LAST ONE FIRST</text><text class="saH" x="256" y="214">Free the scanner</text><text class="saS" x="256" y="233">undo step 2</text><text class="saH" x="46" y="214">Free the room</text><text class="saS" x="46" y="233">undo step 1</text><text class="saH" x="676" y="214">Tell a person</text><text class="saS" x="676" y="233">if an undo fails</text><text class="saS" x="30" y="276">The patient hears: "Your card was refused. Nothing is booked, and you have not paid."</text></svg><figcaption>🔍 Click to zoom - undo in the opposite order, and never fail in silence</figcaption></figure>
+<p><strong>Try it.</strong> Choose what fails, and what you do about it.</p>
+<div class="lp-box" id="undo-lab"></div>
+<details class="card" open><summary><span class="mode live">Live</span>Choose the order with care<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Put the steps that are easy to undo first. Put the ones that hurt, such as taking money, as late as you can. Last month's problem happened because the deposit came before the scanner.</p><p>Some steps cannot be undone. You cannot take back a text, so send it last.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers retries and errors in AWS Step Functions</span><h2>Try again, or give up?</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">AWS Step Functions runs steps for you. You draw the steps, the retries and the undo path, and it keeps track of where each booking is, even if a function stops in the middle.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A busy service is tried again after 1, 2 and 4 seconds. A refused card is not tried again. When all tries are used, the undo steps start.">
+<defs><filter id="sbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="sbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.sbH{font:800 13px Inter,sans-serif;fill:#1B2038}.sbS{font:400 12px Inter,sans-serif;fill:#1B2038}.sbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#sbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="64" width="70" height="50" rx="10" fill="#C3CCEA"/><rect x="150" y="64" width="70" height="50" rx="10" fill="#C3CCEA"/><rect x="320" y="64" width="70" height="50" rx="10" fill="#C3CCEA"/><rect x="570" y="64" width="110" height="50" rx="10" fill="#86DDB8"/><path d="M104 89 L145 89" marker-end="url(#sbAr)"/><path d="M224 89 L315 89" marker-end="url(#sbAr)"/><path d="M394 89 L565 89" marker-end="url(#sbAr)"/><rect x="30" y="160" width="150" height="46" rx="10" fill="#FFFFFF"/><path d="M184 183 L315 183" marker-end="url(#sbAr)"/><rect x="320" y="160" width="190" height="46" rx="10" fill="#FFFFFF"/></g>
+<text class="sbA" x="30" y="48">BUSY: WAIT LONGER EACH TIME</text><text class="sbH" x="46" y="94">Busy</text><text class="sbH" x="166" y="94">Busy</text><text class="sbH" x="336" y="94">Busy</text><text class="sbH" x="586" y="94">Worked</text><text class="sbS" x="112" y="78">1 s</text><text class="sbS" x="256" y="78">2 s</text><text class="sbS" x="466" y="78">4 s</text><text class="sbA" x="30" y="150">NO: DO NOT ASK AGAIN</text><text class="sbH" x="46" y="188">Card refused</text><text class="sbH" x="336" y="188">Start the undo steps</text></svg><figcaption>🔍 Click to zoom - try again when it is busy, stop when the answer is no</figcaption></figure>
+<details class="card"><summary><span class="mode live">Live</span>The same idea in Step Functions<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>This is one step. Notice the parts you already know: try again, wait longer each time, and go to the undo path if nothing helps.</p><div class='prompt-box good'><span class='label'>★ One step</span>"Take the deposit": {
+  "Type": "Task",
+  "Resource": "arn:aws:states:::lambda:invoke",
+  "Retry": [{"ErrorEquals": ["Busy"], "IntervalSeconds": 1, "MaxAttempts": 3, "BackoffRate": 2}],
+  "Catch": [{"ErrorEquals": ["States.ALL"], "Next": "Free the scanner"}],
+  "Next": "Send the text"
+}</div><p>If you leave the numbers out, a retry waits 1 second, doubles the wait each time, and tries 3 times. An error that no <code>Catch</code> handles stops the whole run.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>A retry needs session 3<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>A try can fail after the work was done, for example when the answer gets lost. If you then try again, you can take the deposit twice. Give the payment company a key, such as the booking ID, so that it can refuse a repeat.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Standard or Express?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Type</th><th>Longest run</th><th>Each run happens</th></tr><tr><td><strong>Standard</strong></td><td>1 year</td><td>Exactly once</td></tr><tr><td><strong>Express</strong></td><td>5 minutes</td><td>At least once, so expect repeats</td></tr></table><p>For a booking with money in it, choose Standard.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers waiting for a person, and choosing a tool</span><h2>Wait without paying to wait</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">Some steps need a person. A nurse must say yes to a scan, and that can take a day. A Lambda function cannot wait a day. Step Functions can.</p>
+<details class="card" open><summary><span class="mode live">Live</span>How the waiting works<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>The workflow stops and gives out a <strong>task token</strong>, which is like a ticket. You send the ticket to the nurse in a link. When the nurse decides, your function hands the ticket back, and the workflow continues. This works in Standard workflows.</p><p>Always set a time limit. If nobody answers by tomorrow at noon, free the room and tell reception.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Do you need Step Functions?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>If you have</th><th>Use</th></tr><tr><td><strong>One step after another, no undo</strong></td><td>A queue between two functions</td></tr><tr><td><strong>Several systems that each react to the same news</strong></td><td>A topic or an event bus</td></tr><tr><td><strong>Steps with an order, an undo path, or a person</strong></td><td>Step Functions</td></tr></table><p>Do not start with the largest tool. Brackenhall's normal bookings do not need it. The scans do.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Durable work in other tools<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p><a href="https://phoebefu6.github.io/learn-automation-with-phoebe/">Automation ↗</a> covers the same problems without code. <a href="https://phoebefu6.github.io/learn-data-orchestration-with-phoebe/">Data Orchestration ↗</a> covers them for data pipelines that run every night.</p></div></details></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Live build: book a scan, or undo it</h2><span class="tag demo">★ 60 min · build it yourself</span></div>
+<p class="lede">This one is practice for an interview, and for a first week with a customer. You have one hour, one paragraph and an empty file. Talk out loud the whole time. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="6" data-minutes="60"></div>
+<div class="steps"><div class="step"><p><strong>Read and ask (8 min).</strong> Open <code>starter/session-06/request.md</code>. Write down five questions you would ask the director before you build. Then answer them yourself, and say each answer out loud as an assumption.</p><div class="prompt-box good"><span class="label">★ Questions worth asking</span>What should the patient see if the scanner is taken?
+Who hears about it when a refund fails, and how fast?
+Can the deposit be a hold on the card, not a payment?
+What happens to the room if the patient cancels?
+How many scans a day is this for?</div></div><div class="step"><p><strong>Draw it (4 min).</strong> On paper, draw the steps, the order, and the undo for each one. Compare it with last month's problem: where was the mistake?</p></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-06
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code> (30 min).</strong> <code>services.py</code> plays the room, scanner, deposit and text systems, and you decide what goes wrong. Start with <code>waits</code> and <code>attempt</code>. Get a normal day working before you write <code>undo_all</code>.</p><div class="prompt-box good"><span class="label">★ The five functions</span>waits(first, rate, tries)            1, 2, 4 seconds
+attempt(action, pauses, sleep)       try again only when it is busy
+undo_all(done, outcome, pauses, sleep)   last one first
+run(steps, pauses, sleep)            do the steps, undo at the first failure
+scan_booking(services)               room, scanner, deposit, text</div></div><div class="step"><p><strong>Run the demo (2 min).</strong> Run <code>python3 drill.py</code>. Look at the last case. The deposit is still active, and the status says so.</p><div class="prompt-box good"><span class="label">★ What you should see</span>A normal day: done
+  room: ok, scanner: ok, deposit: ok, text: ok
+  still active: deposit, room, scanner, text
+
+The scanner system is busy twice: done
+  room: ok, scanner: ok, deposit: ok, text: ok
+  still active: deposit, room, scanner, text
+
+The card is refused: undone
+  room: ok, scanner: ok, deposit: failed, undo scanner: ok, undo room: ok
+  still active: nothing
+
+The text fails, and so does the refund: needs a person
+  room: ok, scanner: ok, deposit: ok, text: failed, undo deposit: failed, undo scanner: ok, undo room: ok
+  still active: deposit</div></div><div class="step"><p><strong>Change it, as a customer would (10 min).</strong> The director now says: "A nurse must check the referral first." Add a step, decide whether it needs an undo, and add a fifth case to the demo where the nurse says no. Keep the seven tests passing: put your new steps in a separate function.</p></div><div class="step"><p><strong>Present it (5 min).</strong> Show the demo to an imaginary director. Begin with last month's problem, not with the code. End with what you have not built yet. Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good opening.</strong> "Last month a patient paid and there was no scanner. Watch what happens now when the scanner is taken: we never reach the deposit. And if the card is refused, the room and the scanner are free again in the same second. One case still needs a person, when a refund itself fails. Today it says so on the screen. Next week I would like it to call someone. Who should that be?"</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def waits(first: float, rate: float, tries: int) -&gt; list[float]:
+    """How long to wait before each new try. waits(1, 2, 3) -&gt; [1, 2, 4]"""
+    return [first * rate**i for i in range(tries)]
+
+
+def attempt(action: Callable[[], None], pauses: list[float], sleep: Callable[[float], None]) -&gt; int:
+    """Run the action. After Busy, wait for the next pause and try again. Return how many tries it took.
+
+    When the pauses are used up, let Busy continue. Any other error continues at once.
+    """
+    for number, pause in enumerate(pauses, start=1):
+        try:
+            action()
+            return number
+        except Busy:
+            sleep(pause)
+    action()
+    return len(pauses) + 1
+
+
+def undo_all(done: list[Step], outcome: Outcome, pauses: list[float], sleep: Callable[[float], None]) -&gt; None:
+    """Undo the finished steps, last one first. Set the status to "undone".
+
+    If one undo fails, write "undo &lt;name&gt;: failed", carry on with the others, and set the status to "needs a person".
+    """
+    outcome.status = "undone"
+    for name, _, undo in reversed(done):
+        if undo is None:
+            continue
+        try:
+            attempt(undo, pauses, sleep)
+            outcome.log.append(f"undo {name}: ok")
+        except Exception:
+            outcome.log.append(f"undo {name}: failed")
+            outcome.status = "needs a person"
+
+
+def run(steps: list[Step], pauses: list[float], sleep: Callable[[float], None] = time.sleep) -&gt; Outcome:
+    """Run the steps in order. Write "&lt;name&gt;: ok" or "&lt;name&gt;: failed" for each. At the first failure, undo and stop."""
+    outcome, done = Outcome(), []
+    for step in steps:
+        name, do, _ = step
+        try:
+            attempt(do, pauses, sleep)
+        except Exception:
+            outcome.log.append(f"{name}: failed")
+            undo_all(done, outcome, pauses, sleep)
+            break
+        outcome.log.append(f"{name}: ok")
+        done.append(step)
+    return outcome
+
+
+def scan_booking(services: Services) -&gt; list[Step]:
+    """The steps for one scan: room, scanner, deposit, text. Which one has nothing to undo? Is this the best order?"""
+    undoable = [(n, lambda n=n: services.do(n), lambda n=n: services.undo(n)) for n in ("room", "scanner", "deposit")]
+    return [*undoable, ("text", lambda: services.do("text"), None)]</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: write it for Step Functions<span class="mini">20 min</span><span class="caret">▶</span></summary><div class="body"><p>Turn your steps into a Step Functions definition, using the example in part 2. You need one state for each step, one for each undo, a <code>Retry</code> for busy systems, and a last state that tells a person.</p><p>Then compare: which lines of <code>drill.py</code> does Step Functions replace? Which questions from the first 8 minutes can no tool answer for you?</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Keep going</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Do the AWS lab</strong> in one sitting. The guide starts with what to prepare.</li><li><strong>Repeat the live build in a week,</strong> and record yourself. Listen to your first two minutes: did you ask, or did you start typing?</li><li><strong>Save the demo in your portfolio,</strong> with half a page on what can go wrong and what you did about it.</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 6 in your passport.</p><div class="quiz-q" data-answer="2"><p class="qtext">1 · A workflow holds a seat, charges a card, then sends a ticket. The charge fails. What should happen?</p><button class="qopt" type="button">A · Try the charge again forever</button><button class="qopt" type="button">B · Send the ticket and fix it later</button><button class="qopt" type="button">C · Free the seat, then tell the customer</button><button class="qopt" type="button">D · Leave everything and write a log line</button><p class="qwhy">The step before the failure must be undone, or the seat stays taken for nobody. A log line alone is how problems stay hidden for two weeks.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">2 · A manager must approve large refunds, and may take two days. Which design fits?</p><button class="qopt" type="button">A · A Standard Step Functions workflow that waits for a task token</button><button class="qopt" type="button">B · A Lambda function that sleeps until the answer comes</button><button class="qopt" type="button">C · An Express workflow</button><button class="qopt" type="button">D · A larger time limit in API Gateway</button><p class="qwhy">Standard workflows can wait for up to a year. A Lambda function runs for 30 minutes at most, and an Express workflow for 5 minutes.</p></div><div class="quiz-q" data-answer="1"><p class="qtext">3 · Which failure is worth trying again automatically?</p><button class="qopt" type="button">A · The card number is wrong</button><button class="qopt" type="button">B · The payment service answers that it is busy</button><button class="qopt" type="button">C · The clinic does not exist</button><button class="qopt" type="button">D · The patient has no permission</button><p class="qwhy">A busy service may work in a few seconds. The other three will give the same answer every time, so trying again only wastes time.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Step Functions guide</span><span class="note">Retry defaults, Catch, task tokens, Standard and Express; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Prescriptive Guidance: saga pattern</span><span class="note">Undo steps for work across several systems; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Developer - Associate exam guide, DVA-C03</span><span class="note">Task 1.1, retries and loosely coupled parts, and task 4.1. Step Functions is here for the job; read 2026-12-25</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Containers, streaming and AI services</span><span class="note">In the exam guide, not taught here. See the course page for where to go</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The request, services and payments are invented. No real money moves</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 6 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>Saga</b><span>For each step, a step that undoes it.</span></div><div class="cheat-item"><b>Order</b><span>Easy to undo first. Money late. Texts last.</span></div><div class="cheat-item"><b>Busy or no?</b><span>Try again when busy. Stop when the answer is no.</span></div><div class="cheat-item"><b>Undo can fail</b><span>Then tell a person now, not in two weeks.</span></div><div class="cheat-item"><b>Task token</b><span>A ticket that lets a workflow wait for a person.</span></div><div class="cheat-item"><b>Smallest tool</b><span>A queue for one job. Step Functions for order, undo and people.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">What next</span><p>Put it online. You have written every part of the booking app. In the AWS lab you deploy it to a real account, break it on purpose, and remove it again.</p></div>
+<footer class="pagefoot"><span>Session 6 of 6 · learn-aws-serverless-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="05-ship-it-watch-it-undo-it.html">← Prev: Ship it, watch it, undo it</a> &nbsp;·&nbsp; <a href="aws-lab.html">Next: AWS lab: put it online →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

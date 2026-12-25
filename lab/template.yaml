@@ -1,0 +1,126 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Brackenhall booking app, for the lab in Serverless and Event-Driven Apps. Delete it when you finish.
+
+Globals:
+  Function:
+    Runtime: python3.14
+    Handler: app.lambda_handler
+    MemorySize: 1024
+    Timeout: 5
+
+Resources:
+  # ---- where the data lives ----
+  Bookings:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: clinic, AttributeType: S }
+        - { AttributeName: slot, AttributeType: S }
+      KeySchema:
+        - { AttributeName: clinic, KeyType: HASH }
+        - { AttributeName: slot, KeyType: RANGE }
+
+  SentTexts:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: text_key, AttributeType: S }
+      KeySchema:
+        - { AttributeName: text_key, KeyType: HASH }
+      TimeToLiveSpecification: { AttributeName: expires, Enabled: true }
+
+  # ---- the queue between booking and texts ----
+  TextQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 30 # six times the text function's time limit
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DeadTexts.Arn
+        maxReceiveCount: 5
+
+  DeadTexts:
+    Type: AWS::SQS::Queue
+
+  # ---- who can sign in ----
+  Patients:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      AdminCreateUserConfig: { AllowAdminCreateUserOnly: true }
+
+  BookingPage:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref Patients
+      ExplicitAuthFlows: [ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+
+  # ---- the public web address ----
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings: { ThrottlingRateLimit: 5, ThrottlingBurstLimit: 10 }
+      CorsConfiguration:
+        AllowOrigins: ["http://localhost:8000"]
+        AllowMethods: [POST]
+        AllowHeaders: [authorization, content-type]
+      Auth:
+        DefaultAuthorizer: PatientSignIn
+        Authorizers:
+          PatientSignIn:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${Patients}
+              audience: [!Ref BookingPage]
+
+  # ---- the two functions ----
+  BookingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: booking/
+      LoggingConfig: { LogGroup: !Ref BookingLog }
+      Environment:
+        Variables: { TABLE: !Ref Bookings, QUEUE_URL: !Ref TextQueue }
+      Policies: # only what this function needs
+        - Statement:
+            - { Effect: Allow, Action: dynamodb:PutItem, Resource: !GetAtt Bookings.Arn }
+            - { Effect: Allow, Action: sqs:SendMessage, Resource: !GetAtt TextQueue.Arn }
+      Events:
+        Book:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Path: /bookings, Method: POST }
+
+  TextFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: texts/
+      LoggingConfig: { LogGroup: !Ref TextLog }
+      Environment:
+        Variables: { TABLE: !Ref SentTexts }
+      Policies:
+        - Statement:
+            - { Effect: Allow, Action: dynamodb:PutItem, Resource: !GetAtt SentTexts.Arn }
+      Events:
+        FromQueue:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt TextQueue.Arn
+            FunctionResponseTypes: [ReportBatchItemFailures]
+            ScalingConfig: { MaximumConcurrency: 2 }
+
+  # ---- logs that delete themselves after a week ----
+  BookingLog:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub "/${AWS::StackName}/booking", RetentionInDays: 7 }
+
+  TextLog:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub "/${AWS::StackName}/texts", RetentionInDays: 7 }
+
+Outputs:
+  API: { Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com" }
+  POOL: { Value: !Ref Patients }
+  CLIENT: { Value: !Ref BookingPage }
+  QUEUE: { Value: !Ref TextQueue }
+  DEAD: { Value: !Ref DeadTexts }

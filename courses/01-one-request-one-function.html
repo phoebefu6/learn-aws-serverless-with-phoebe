@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 1 of 6. Write the function behind a Book button: read the request, check it, answer clearly, and choose its memory and time limit. Ends with a 25-minute Python drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="One request, one function - learn aws serverless with phoebe">
+<meta property="og:description" content="Session 1 of 6. Write the function behind a Book button: read the request, check it, answer clearly, and choose its memory and time limit. Ends with a 25-minute Python drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-aws-serverless-with-phoebe/courses/01-one-request-one-function.html">
+<!-- social:end -->
+<title>Session 1 · One request, one function - learn aws serverless with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-aws-serverless-with-phoebe</a> / Session 1 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">Serverless and Event-Driven Apps with Phoebe · Session 1 of 6</div>
+<h1>One request, <span class="accent">one function</span></h1>
+<p class="sub">A patient taps Book. A small function wakes up, checks the request and answers. This session shows how to write one that gives a clear answer every time, even when the request is broken.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · In and out, check, tune</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">Brackenhall Clinics is a constructed example: four clinics that still take most bookings by phone. The director wants a "Book" button on the website by spring. The IT manager does not want another server to look after. You suggest one small function that runs only when a patient taps the button.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> A tested Python function that answers ten different requests correctly, including broken ones, and a reason for its memory and time settings.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers developing code for AWS Lambda</span><h2>What goes in, what comes out</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">AWS Lambda runs your function when something happens, such as a patient tapping "Book". The function gets one input, called the event, and returns one reply. Between the website and your function sits API Gateway, which gives the function a web address.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The patient taps Book. API Gateway turns the web request into an event and calls the booking function. The function returns a status code and a body. API Gateway turns that into the answer the patient sees.">
+<defs><filter id="saSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="saAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.saH{font:800 13px Inter,sans-serif;fill:#1B2038}.saS{font:400 12px Inter,sans-serif;fill:#1B2038}.saA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#saSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="104" width="150" height="76" rx="10" fill="#FFFFFF"/><rect x="300" y="104" width="190" height="76" rx="10" fill="#C3CCEA"/><rect x="640" y="104" width="200" height="76" rx="10" fill="#86DDB8"/><path d="M184 126 L294 126" marker-end="url(#saAr)"/><path d="M494 126 L634 126" marker-end="url(#saAr)"/><path d="M634 160 L496 160" marker-end="url(#saAr)"/><path d="M294 160 L186 160" marker-end="url(#saAr)"/></g>
+<text class="saH" x="46" y="136">Patient</text><text class="saS" x="46" y="157">taps "Book"</text><text class="saH" x="316" y="136">API Gateway</text><text class="saS" x="316" y="157">the public web address</text><text class="saH" x="656" y="136">Booking function</text><text class="saS" x="656" y="157">lambda_handler</text><text class="saA" x="196" y="112">REQUEST</text><text class="saA" x="206" y="186">ANSWER</text><text class="saA" x="540" y="112">EVENT</text><text class="saA" x="540" y="186">REPLY</text><text class="saS" x="500" y="62">a dict: the route, headers,</text><text class="saS" x="500" y="80">and the body as text</text><text class="saS" x="500" y="216">a dict: statusCode, headers,</text><text class="saS" x="500" y="234">and the body as text</text><text class="saS" x="30" y="278">No server to look after. The function runs when a request comes in.</text></svg><figcaption>🔍 Click to zoom - your code only sees the event, and only its reply gets back to the patient</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>The three lines that matter<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>In the code</th><th>What it means</th><th>Easy to get wrong</th></tr><tr><td><strong>lambda_handler(event, context)</strong></td><td>Lambda calls this function once for each request</td><td>It needs both arguments, even if you use only one</td></tr><tr><td><strong>event["body"]</strong></td><td>What the patient sent, as text</td><td>It is not a dict yet. Turn it from JSON text into data first</td></tr><tr><td><strong>return {"statusCode": 200, ...}</strong></td><td>The answer for the patient</td><td>The body must be turned back into JSON text</td></tr></table><p><code>context</code> tells you about this run, such as its request ID. You will use it in session 5 to follow a request through the logs.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>A shortcut that hides mistakes<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>API Gateway can fill in the gaps. If your function returns valid JSON without a <code>statusCode</code>, it assumes 200 and sends your data as the body.</p><p>That means a reply like <code>{&quot;error&quot;: &quot;slot is not free&quot;}</code> reaches the website as a success. Always set the status code yourself.</p><p>This is how an HTTP API behaves with event format 2.0, the format in the drill.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Lambda or something else?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Lambda suits short jobs that come and go, like a booking. One run can last up to 30 minutes, but an HTTP API waits only 30 seconds for an answer. A job that runs all day fits a container or a server better.</p><p><a href="https://phoebefu6.github.io/learn-aws-with-phoebe/">AWS for data and AI teams ↗</a> compares the two in session B5.</p></div></details>
+</section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers APIs with validation, and clear errors</span><h2>Check first, then answer</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">Anyone can send anything to a public web address: an empty form, an old date format, a line of broken text. Check each request before you use it, and tell the sender what to do next.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four checks in a row: the right route, a readable body, complete details, a free slot. Each one that fails gives its own answer: 404, 400, 400 or 409. A request that passes all four gets 200.">
+<defs><filter id="sbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="sbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.sbH{font:800 13px Inter,sans-serif;fill:#1B2038}.sbS{font:400 12px Inter,sans-serif;fill:#1B2038}.sbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#sbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="70" width="126" height="56" rx="10" fill="#C3CCEA"/><path d="M160 98 L195 98" marker-end="url(#sbAr)"/><path d="M93 130 L93 172" marker-end="url(#sbAr)"/><rect x="30" y="178" width="126" height="50" rx="10" fill="#FFFFFF"/><rect x="200" y="70" width="126" height="56" rx="10" fill="#C3CCEA"/><path d="M330 98 L365 98" marker-end="url(#sbAr)"/><path d="M263 130 L263 172" marker-end="url(#sbAr)"/><rect x="200" y="178" width="126" height="50" rx="10" fill="#FFFFFF"/><rect x="370" y="70" width="126" height="56" rx="10" fill="#C3CCEA"/><path d="M500 98 L535 98" marker-end="url(#sbAr)"/><path d="M433 130 L433 172" marker-end="url(#sbAr)"/><rect x="370" y="178" width="126" height="50" rx="10" fill="#FFFFFF"/><rect x="540" y="70" width="126" height="56" rx="10" fill="#C3CCEA"/><path d="M670 98 L705 98" marker-end="url(#sbAr)"/><path d="M603 130 L603 172" marker-end="url(#sbAr)"/><rect x="540" y="178" width="126" height="50" rx="10" fill="#FFFFFF"/><rect x="710" y="70" width="140" height="56" rx="10" fill="#86DDB8"/></g>
+<text class="sbA" x="30" y="48">YES: GO RIGHT.  NO: ANSWER NOW AND STOP.</text><text class="sbH" x="44" y="103">Right route?</text><text class="sbH" x="44" y="200">404</text><text class="sbS" x="44" y="218">not found</text><text class="sbH" x="214" y="103">Readable?</text><text class="sbH" x="214" y="200">400</text><text class="sbS" x="214" y="218">send JSON</text><text class="sbH" x="384" y="103">Complete?</text><text class="sbH" x="384" y="200">400</text><text class="sbS" x="384" y="218">fix these</text><text class="sbH" x="554" y="103">Slot free?</text><text class="sbH" x="554" y="200">409</text><text class="sbS" x="554" y="218">slot is taken</text><text class="sbH" x="726" y="94">200</text><text class="sbS" x="726" y="113">slot is free</text><text class="sbS" x="30" y="262">The patient always gets an answer they can act on.</text></svg><figcaption>🔍 Click to zoom - check the cheap things first, and stop at the first one that fails</figcaption></figure>
+<details class="card"><summary><span class="mode live">Live</span>Choose the number, then the words<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Status</th><th>Say it when</th><th>What the patient can do</th></tr><tr><td><strong>200</strong></td><td>It worked</td><td>Nothing, all done</td></tr><tr><td><strong>400</strong></td><td>The request is wrong or incomplete</td><td>Fix it and send it again</td></tr><tr><td><strong>404</strong></td><td>There is nothing at this address</td><td>Go back to the booking page</td></tr><tr><td><strong>409</strong></td><td>The request is fine, but the slot is taken</td><td>Choose another time</td></tr><tr><td><strong>500 or 502</strong></td><td>Your code failed</td><td>Nothing. This one is yours to fix</td></tr></table><p>List every problem at once. Nobody likes to fix one field, send the form, and hear about the next.</p></div></details>
+<div class="callout example"><span class="ex-pill">Real world</span><p><strong>A crash gives the patient no help.</strong> If your function fails, API Gateway answers &quot;Internal Server Error&quot; and nothing more. It does not try again. The reason is only in your logs, so expect bad input and answer it yourself.</p></div>
+<details class="card"><summary><span class="mode self">Self-study</span>Do not catch everything<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>It is tempting to wrap the whole function in one <code>try</code> and answer 200 or 400 whatever happens. Then real bugs look like patient mistakes, and nobody hears about them.</p><p>Catch what you expect, such as text that is not JSON. Let the rest fail, so that it shows up in the logs and in your error count.</p><p>Never put the internal error text in the reply. It can show table names, file paths or patient details.</p></div></details>
+</section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers Lambda memory, timeout and start-up</span><h2>Give it enough memory and time</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">Lambda has two settings you should always choose yourself. Memory also decides how much processor the function gets. The time limit stops a function that runs too long. The defaults are small: 128 MB and 3 seconds.</p>
+<p><strong>Try it.</strong> The booking function starts with the default settings, and patients get no answer. Find the setting that is fast without costing much more.</p>
+<div class="lp-box" id="memory-lab"></div>
+<p>At 128 MB the function needs 4.27 seconds, so the 3-second limit stops it. At 1,024 MB it takes 0.64 seconds, and one million bookings cost about $1.75 more than letting the 128 MB version finish. Measure your own function before you choose.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two requests on one time line. The first request waits while Lambda loads the code and runs everything outside the handler, then the handler runs. The second request uses the same copy, so only the handler runs.">
+<defs><filter id="scSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="scAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.scH{font:800 13px Inter,sans-serif;fill:#1B2038}.scS{font:400 12px Inter,sans-serif;fill:#1B2038}.scA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#scSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="78" width="170" height="60" rx="10" fill="#C3CCEA"/><rect x="204" y="78" width="190" height="60" rx="10" fill="#C3CCEA"/><rect x="398" y="78" width="120" height="60" rx="10" fill="#86DDB8"/><rect x="640" y="78" width="120" height="60" rx="10" fill="#86DDB8"/><path d="M524 108 L634 108" stroke-dasharray="7 6"/><path d="M30 186 L836 186" marker-end="url(#scAr)"/></g>
+<text class="scA" x="30" y="56">FIRST REQUEST: A COLD START</text><text class="scA" x="640" y="56">NEXT REQUEST</text><text class="scH" x="44" y="104">Get ready</text><text class="scS" x="44" y="123">load your code</text><text class="scH" x="218" y="104">Outside the handler</text><text class="scS" x="218" y="123">read the list of slots</text><text class="scH" x="412" y="104">Handler</text><text class="scS" x="412" y="123">answer 1</text><text class="scH" x="654" y="104">Handler</text><text class="scS" x="654" y="123">answer 2</text><text class="scS" x="536" y="98">copy waits</text><text class="scS" x="30" y="210">time</text><text class="scS" x="30" y="236">Good to keep outside: settings and connections. Never keep one patient's details there. The next patient uses the same copy.</text></svg><figcaption>🔍 Click to zoom - code outside the handler runs once for each copy, not once for each patient</figcaption></figure>
+<details class="card"><summary><span class="mode live">Live</span>What to put outside the handler<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Code outside <code>lambda_handler</code> runs when a new copy of the function starts. The copy then stays ready and is used again, so put slow setup there: settings, connections, files that do not change.</p><p>Do not count on it. A copy can disappear at any time, and two patients at the same moment get two copies. Anything you must keep belongs in a database, which is session 2.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Is a cold start a problem?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>A cold start is the extra wait when Lambda has to prepare a new copy. AWS says it typically happens in under 1% of requests. You pay for that time too.</p><p>First, load less: fewer libraries and less setup. If a rare slow answer is still too slow, provisioned concurrency keeps copies ready for you, at an extra cost.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Where the numbers come from<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>One million requests cost $0.20, and each GB of memory costs $0.0000166667 a second, in US East (N. Virginia). At 1,769 MB a function has one full processor. These come from AWS's pages, read on 2026-12-25.</p><p>The work inside the function is constructed: 0.3 seconds of computing on one full processor, and 0.12 seconds of waiting for other services. The prices leave out Lambda's free monthly allowance, start-up time, and API Gateway, which has its own price.</p></div></details>
+</section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Write the function behind "Book"</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">The website team sends you ten sample requests. Two are good. The other eight are what real life sends: missing details, broken text, a slot that is gone. Write a function that gives each one the right answer. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="1" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Look before you code (3 min).</strong> Open <code>starter/session-01/events.json</code>. Find the body in the first request, and notice that it is text inside text. For each of the ten, guess the status code and write it down.</p><div class="prompt-box good"><span class="label">★ The parts you need from an event</span>{
+  "routeKey": "POST /bookings",
+  "isBase64Encoded": false,
+  "body": "{\"patient_id\": \"P-1042\", \"clinic\": \"Harbour Street\", ...}"
+}</div></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-01
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> Start with <code>reply</code> and <code>is_free</code>, which are short. Leave <code>lambda_handler</code> for last: it only calls the other four, in the right order.</p><div class="prompt-box good"><span class="label">★ The five functions</span>read_body(event)              the body as a dict, or None if you cannot read it
+problems(booking)             everything wrong with it, as a list
+is_free(free, clinic, slot)   is this slot free at this clinic?
+reply(status, data)           the answer in the shape API Gateway needs
+lambda_handler(event, context) check, then answer</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code> and compare it with your ten guesses.</p><div class="prompt-box good"><span class="label">★ What you should see</span>good request           200  slot is free
+encoded body           200  slot is free
+no patient             400  patient_id is required
+wrong date format      400  slot must look like 2027-01-11T09:40
+two problems           400  patient_id is required; slot must look like 2027-01-11T09:40
+broken JSON            400  send a JSON object
+a list, not a booking  400  send a JSON object
+no body                400  send a JSON object
+slot not free          409  slot is not free
+wrong route            404  not found</div></div><div class="step"><p><strong>Explain it to the website team (3 min).</strong> Out loud: what must they send, which answers can they get, and what should the page show for each one? Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good answer.</strong> "Send the patient ID, the clinic and the slot as JSON to POST /bookings. On 200, say the slot is free. On 400, show our list of problems next to the form. On 409, keep the details and ask for another time. On anything that starts with 5, apologise and give the phone number, because that one is our fault."</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def read_body(event: dict) -&gt; dict | None:
+    """The request body as a dict. None if it is missing, is not valid JSON, or is not a JSON object.
+
+    The body arrives as text. If event["isBase64Encoded"] is true, decode it first.
+    """
+    text = event.get("body") or ""
+    try:
+        if event.get("isBase64Encoded"):
+            text = base64.b64decode(text).decode()
+        data = json.loads(text)
+    except ValueError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def problems(booking: dict) -&gt; list[str]:
+    """Everything wrong with the booking, in the order of FIELDS. An empty list means it is fine.
+
+    A field that is missing, blank or not text: "clinic is required"
+    A slot that does not match SLOT_FORMAT: "slot must look like 2027-01-11T09:40"
+    """
+    found = []
+    for field in FIELDS:
+        value = booking.get(field)
+        if not isinstance(value, str) or not value.strip():
+            found.append(f"{field} is required")
+        elif field == "slot":
+            try:
+                datetime.strptime(value, SLOT_FORMAT)
+            except ValueError:
+                found.append("slot must look like 2027-01-11T09:40")
+    return found
+
+
+def is_free(free: dict, clinic: str, slot: str) -&gt; bool:
+    """Is this slot free at this clinic? A clinic that is not in the list has no free slots."""
+    return slot in free.get(clinic, [])
+
+
+def reply(status: int, data: dict) -&gt; dict:
+    """The answer API Gateway expects: statusCode, headers with a content-type, and a body as JSON text."""
+    return {"statusCode": status, "headers": {"content-type": "application/json"}, "body": json.dumps(data)}
+
+
+def lambda_handler(event: dict, context: object) -&gt; dict:
+    """Answer one request. Check in this order, and stop at the first check that fails:
+
+    404 {"error": "not found"}               routeKey is not "POST /bookings"
+    400 {"error": "send a JSON object"}      the body cannot be read
+    400 {"error": "check these", "problems": [...]}
+    409 {"error": "slot is not free"}
+    200 {"message": "slot is free", "clinic": ..., "slot": ...}
+    """
+    if event.get("routeKey") != "POST /bookings":
+        return reply(404, {"error": "not found"})
+    booking = read_body(event)
+    if booking is None:
+        return reply(400, {"error": "send a JSON object"})
+    found = problems(booking)
+    if found:
+        return reply(400, {"error": "check these", "problems": found})
+    if not is_free(FREE, booking["clinic"], booking["slot"]):
+        return reply(409, {"error": "slot is not free"})
+    return reply(200, {"message": "slot is free", "clinic": booking["clinic"], "slot": booking["slot"]})</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: find the gap<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Send the good request twice in a row. Both times the answer is &quot;slot is free&quot;, because the function never saves anything.</p><p>Now try the quick fix: after a good request, remove the slot from <code>FREE</code>. On your Mac it works. On AWS it would not, because each copy of the function has its own <code>FREE</code>, and a new copy starts with the old list.</p><p>Undo the quick fix. In session 2 you solve this properly, with one table that every copy shares.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 2</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Check whether it lists every problem at once, and what it does with a body that is a list.</li><li><strong>Look at a form you use at work.</strong> Send it empty, then with a wrong date. Write down what it tells you, and what you would rather see.</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 1 in your passport.</p><div class="quiz-q" data-answer="1"><p class="qtext">1 · A patient asks for a slot that someone else already has. The request itself is complete. Which status code fits best?</p><button class="qopt" type="button">A · 200, with an error message in the body</button><button class="qopt" type="button">B · 409, because it clashes with an existing booking</button><button class="qopt" type="button">C · 500, because the booking did not work</button><button class="qopt" type="button">D · 404, because the slot was not found</button><p class="qwhy">The request is fine, but it clashes with what is already booked, and 409 says that. With 200 the website would treat it as a success, and 500 would say that your code is broken.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">2 · A function takes 4 seconds at 128 MB, most of it computing. Patients complain. What should you try first?</p><button class="qopt" type="button">A · Raise the time limit to 30 seconds</button><button class="qopt" type="button">B · Ask patients to try again later</button><button class="qopt" type="button">C · Move the function to another Region</button><button class="qopt" type="button">D · Raise the memory, then measure time and cost</button><p class="qwhy">More memory also gives the function more processor, so computing gets faster. A longer limit only lets it be slow for longer.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">3 · Where should a Lambda function keep the details of the patient it is serving now?</p><button class="qopt" type="button">A · Inside the handler, for this request only</button><button class="qopt" type="button">B · In a variable outside the handler, to save time</button><button class="qopt" type="button">C · In a file on the function's disk, for next time</button><button class="qopt" type="button">D · In the function's settings</button><p class="qwhy">The next patient may use the same copy of the function, so anything left outside the handler could reach the wrong person. Details you must keep belong in a database.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Developer - Associate exam guide, DVA-C03</span><span class="note">Tasks 1.1 and 1.2: APIs with validation, and Lambda memory, timeout and handler; tuning from task 4.3. Read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">API Gateway: Lambda integrations for HTTP APIs</span><span class="note">Event format 2.0, the reply format, and the 30-second limit; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Lambda guide: Python handler, memory, timeout, errors with API Gateway</span><span class="note">The two arguments, default settings, one full processor at 1,769 MB, no second try; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Lambda guide: the life of a function, and best practices</span><span class="note">Cold starts, code outside the handler, and not keeping user data there; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Lambda pricing</span><span class="note">US East (N. Virginia), x86; read 2026-12-25. Check it again before you quote it</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Saving the booking</span><span class="note">Named here, taught in session 2</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Putting it on AWS</span><span class="note">Taught in session 5 and the AWS lab</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The requests, the slots and the function's working time are invented for teaching</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 1 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>Event in, reply out</b><span>The body is text both ways. Read it from JSON, and write it back to JSON.</span></div><div class="cheat-item"><b>Check in order</b><span>Route, readable, complete, free. Stop at the first one that fails.</span></div><div class="cheat-item"><b>400 or 409?</b><span>400: fix your request. 409: your request is fine, but it clashes.</span></div><div class="cheat-item"><b>5xx is yours</b><span>The patient cannot fix it. The reason belongs in your logs, not in the reply.</span></div><div class="cheat-item"><b>Memory is also speed</b><span>More memory brings more processor, up to what your code can use.</span></div><div class="cheat-item"><b>Outside the handler</b><span>Setup only. Never a patient's details, never something you must keep.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>A table that never double-books. Your function can say that a slot is free, but it forgets as soon as it answers. Now you save the booking, and make sure that two patients who tap at the same moment cannot both get 09:40.</p></div>
+<footer class="pagefoot"><span>Session 1 of 6 · learn-aws-serverless-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="../index.html">← Course home</a> &nbsp;·&nbsp; <a href="02-a-table-that-never-double-books.html">Next: A table that never double-books →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/s01-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

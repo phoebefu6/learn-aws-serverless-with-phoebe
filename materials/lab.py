@@ -1,0 +1,60 @@
+"""The AWS lab guide. Uses the session page frame, with the session parts taken out."""
+import re
+import pagelib
+from pagelib import *
+f1 = fig("la", 340, "The booking page runs on your computer. It signs in at Cognito, then sends bookings to API Gateway. The booking function saves to a table and leaves a message in a queue. The text function reads the queue. Messages that keep failing go to the dead-letter queue.",
+ "everything in the shaded area is on AWS, and one command removes it",
+ f'<rect x="216" y="40" width="640" height="260" rx="16" fill="{C["paper"]}" stroke-dasharray="7 6"/>'+R(30,110,130,60)+R(240,60,130,46,C["soft"])+R(240,112,130,56,C["soft"])+R(430,112,140,56,C["warm"])+R(660,60,170,46)+R(430,196,140,46)+R(660,150,170,56,C["warm"])+R(660,236,170,46,"#FFFFFF",True)
+ +A("la","M164 128 L235 90")+A("la","M164 142 L235 142")+A("la","M374 140 L425 140")+A("la","M574 128 L655 90")+A("la","M500 172 L500 192")+A("la","M574 212 L655 182")+A("la","M574 226 L655 256",True),
+ T("laH",46,136,"Booking page")+T("laS",46,156,"your computer")+T("laH",256,88,"Cognito")+T("laH",256,136,"API Gateway")+T("laS",256,156,"checks token")+T("laH",446,136,"Booking")+T("laS",446,156,"function")+T("laH",676,88,"Bookings table")+T("laH",446,224,"Queue")+T("laH",676,174,"Text function")+T("laS",676,194,"writes to a log")+T("laH",676,264,"Dead-letter queue")
+ +T("laS",30,328,"No real texts are sent. The text function writes TEXT SENT in its log instead."))
+desc = "Put the Brackenhall booking app on your own AWS account, break it on purpose, write down what you learned, and remove everything."
+code = lambda label, c: f'<div class="prompt-box good"><span class="label">★ {label}</span>{esc(c)}</div>'
+VERSIONS = "aws --version\nsam --version"
+body = intro("You have written the booking function, the table rules, the text sender and the page. Now you run them on AWS. The app in the <code>lab</code> folder uses the same ideas as your drills, with the real AWS library in place of the stand-ins.",
+ "A booking app that ran on your own AWS account, a page about how you broke it, and an empty account at the end.")
+body += sec("prepare","Before the lab","Prepare your account","",f'''<p class="lede">Do this first, on the same day. The first time, plan about two hours for the whole lab. This guide has not been timed yet, so stop whenever you like, but do the last part before you leave.</p>
+{card("live","1. Open a personal AWS account",15,"<p>Use a personal account, not one that belongs to your employer. At sign-up, choose the <strong>Free plan</strong>. New customers get $100 in credits. You are not charged unless you change to a Paid plan. The account closes after 6 months or when the credits run out.</p><p><strong>If you have ever had an AWS account, you cannot get the Free plan or the credits.</strong> You can still do the lab. It makes only a few dozen requests, but anything it costs is real money, so the spending alert below matters more.</p>"," open")}
+{card("live","2. Protect it",10,"<ol><li>Turn on multi-factor authentication (MFA) for the main sign-in, called the root user.</li><li>In IAM, create a user for yourself with administrator access and MFA. Sign out, and use this user from now on.</li><li>Do not create access keys for the root user.</li></ol><p>Administrator access is acceptable here only because the account is new, empty and yours. At a customer, ask for less.</p>")}
+{card("live","3. Set a spending alert",5,"<p>In Billing and Cost Management, create a monthly budget of $5 that emails you at 50% and 100%. The alert only tells you. It does not stop anything, and it can arrive late.</p>")}
+{card("live","4. Install two tools",10,"<p>Download both installers from AWS's own pages: the <a href='https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html'>AWS CLI ↗</a>, version 2.32 or later, and the <a href='https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html'>AWS SAM CLI ↗</a>. You do not need Docker for this lab.</p>"+code("Check them",VERSIONS))}''')
+body += sec("deploy","Step 1","Put it on AWS","",'''<p class="lede">One file, <code>lab/template.yaml</code>, describes the whole app. Read it before you deploy it. You should recognise almost every line from the sessions.</p>
+'''+f1+'<div class="steps">'
+ +step("<strong>Sign in from the terminal.</strong> The first command opens your browser. Use your own user, not root. The second line passes the sign-in on to SAM, and it lasts only for a while. If a later command says that your credentials have expired, run it again.","★ In the terminal",'aws login\neval "$(aws configure export-credentials --format env)"')
+ +step("<strong>Check the file, then deploy.</strong> SAM asks a few questions. Call the stack <code>brackenhall-lab</code>, choose a Region near you, and accept the other defaults.","★ In the lab folder",'cd lab\nsam validate --lint\nsam deploy --guided')
+ +step("<strong>Collect the names.</strong> AWS gives your resources long names. This script reads them into your terminal, and saves the three that the page needs. If you open a new terminal window, run it again.","★ Still in the lab folder",'source names.sh')
+ +step("<strong>Create a practice patient.</strong> Choose a password that you use nowhere else, with at least 8 characters, a capital letter, a small letter, a number and a symbol. It is not shown while you type.","★ One patient",'read -s "PW?Password for patient1: "; echo\naws cognito-idp admin-create-user --user-pool-id "$POOL" \\\n  --username patient1 --message-action SUPPRESS\naws cognito-idp admin-set-user-password --user-pool-id "$POOL" \\\n  --username patient1 --password "$PW" --permanent\nunset PW')
+ +step("<strong>Book from your browser.</strong> Start the page, open <code>http://localhost:8000</code>, sign in as <code>patient1</code>, and book a time. Leave this window running and use a second one for the next steps. There, run the sign-in line and <code>source names.sh</code> again.","★ Start the page",'cd web && python3 -m http.server 8000')
+ +'</div>')
+body += sec("break","Step 2","Break it on purpose","",'<p class="lede">For each step, first say what you expect. Then do it, and write down what surprised you.</p><div class="steps">'
+ +step("<strong>Take the same slot twice.</strong> Book the same clinic and time again. The page should ask you to choose another time. This is your conditional write from session 2, on a real table.")
+ +step("<strong>Ask without a token.</strong> The API should refuse, and your function should not run at all.","★ No token",'curl -i -X POST "$API/bookings" -d "{}"')
+ +step("<strong>Send the same message twice.</strong> Run the send command two times. Then read the log: one <code>TEXT SENT</code>, and one <code>skipped, already sent</code>.","★ A repeat",'aws sqs send-message --queue-url "$QUEUE" \\\n  --message-body \'{"booking_id": "LAB-1", "kind": "booked"}\'\naws logs tail /brackenhall-lab/texts --since 10m')
+ +step("<strong>Send a broken message.</strong> It comes back every 30 seconds and fails each time. After about three minutes, it should be in the dead-letter queue, and the second command shows 1.","★ A broken message",'aws sqs send-message --queue-url "$QUEUE" --message-body \'{"booking_id":\'\naws sqs get-queue-attributes --queue-url "$DEAD" \\\n  --attribute-names ApproximateNumberOfMessages')
+ +step("<strong>Follow one booking.</strong> Copy the <code>request_id</code> of a booking from the first log, and find it in the second one.","★ Two logs",'aws logs tail /brackenhall-lab/booking --since 1h\naws logs tail /brackenhall-lab/texts --since 1h')
+ +'</div>'
+ +card("self","If something does not work",5,tbl(("You see","Look at"),[("The page says it could not reach the clinic","Is the address exactly http://localhost:8000? The API allows only that one. Is web/config.json there?"),("The name or password is not right","Did the set-password command finish without an error? Check the password rules"),("Something went wrong on our side","The booking log. Your function failed, and the reason is there"),("Unable to locate credentials","Run the sign-in line from step 1 again"),("The deployment failed","The first red line in the CloudFormation events, not the last one")])))
+body += sec("write","Step 3","Write it down","",'<p class="lede">Half a page is enough. In an interview, this page is worth more than the app.</p>'+card("live","Five lines to fill in",15,"<ol><li><strong>What it does:</strong> one sentence that a clinic manager understands.</li><li><strong>What I broke:</strong> the test that surprised you most.</li><li><strong>How I found the cause:</strong> which log, which field.</li><li><strong>What protects the patient:</strong> one check from your code.</li><li><strong>What I would add before real patients use it:</strong> be honest. Alarms, a way to cancel, and a gradual release are not in this app.</li></ol><p>Take a screenshot of the page and of one log. Leave out your account number.</p>"," open"))
+body += sec("remove","Step 4","Remove everything","",'<p class="lede">Do this on the same day. Deleting the stack also deletes the practice bookings and the practice patient, and it cannot be undone.</p><div class="steps">'
+ +step("<strong>Delete the app.</strong> Check the stack name before you say yes.","★ In the lab folder",'sam delete --stack-name brackenhall-lab')
+ +step("<strong>Check that it is gone.</strong> AWS should answer that the stack does not exist.","★ Check",'aws cloudformation describe-stacks --stack-name brackenhall-lab')
+ +step("<strong>Remove SAM's own storage.</strong> SAM made a second stack, <code>aws-sam-cli-managed-default</code>, with an S3 bucket for your code. If you will not use SAM again soon, empty that bucket in the S3 console, then delete the stack in the CloudFormation console.")
+ +step("<strong>Look again tomorrow.</strong> Costs appear with a delay. Open Billing the next day and check that nothing new is there. Then stop the local page with Control + C.")
+ +'</div>')
+body += sec("official","Sources covered","What this lab uses, and where it came from","",'<div class="covered">'+"".join(cov(*s) for s in [
+ (1,"AWS Free Tier pages","Credits, 6 months, who can have the Free plan. Lambda, API Gateway, DynamoDB, SQS, S3, CloudFormation, CloudWatch and Cognito are listed for it; read 2026-12-25"),
+ (1,"AWS SAM and AWS CLI guides","Install, aws login, deploy, delete; read 2026-12-25"),
+ (1,"The app in the lab folder","Checked with AWS's template checker and tested on a local imitation of AWS. It has not been deployed to a real account yet"),
+ (0,"Signing in with a password from your own page","Fine for practice. For real patients, use Cognito's own sign-in page, or a flow that does not send the password through your code"),
+ (1,"Brackenhall Clinics","Constructed example. Never enter real patient details")])+'</div>')
+body += '<div class="callout next"><span class="nx-pill">What next</span><p>Repeat your two slowest drills. Then use AWS\'s official exam guide and practice questions for the exam topics that are left: containers, streaming data, encryption and AI services.</p></div>'
+pagelib.PAGES.append(LAB)
+shell(7,'AWS lab: <span class="accent">put it online</span>',"Your first deployment to a real account. You put the booking app on AWS, book an appointment, break it in four ways, and take it all down again.",desc,LEVEL+'<span class="chip audience">Needs your own AWS account</span>',"x",body)
+pagelib.PAGES.pop()
+p = ROOT/"courses"/LAB[0]; h = p.read_text()
+for a, b in [("Session 7 · ", ""), ("Session 7 of 6", "AWS lab"), ('<span class="chip time">45 min</span>', '<span class="chip time">About 2 hours</span>'), (f'<a href="{LAB[0]}">Next: {LAB[1]} →</a>', '<a href="../index.html">Course home →</a>')]:
+    assert a in h, a
+    h = h.replace(a, b)
+h, k = re.subn(r'<div class="agenda">.*?</div>\n', "", h, count=1, flags=re.S); assert k
+h = h.replace('<script src="../assets/timer.js?v=1"></script>\n', "")
+p.write_text(h)

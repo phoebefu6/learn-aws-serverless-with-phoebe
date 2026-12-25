@@ -1,0 +1,40 @@
+{
+  "Records": [
+    {
+      "messageId": "m-01",
+      "body": "{\"booking_id\": \"B-101\", \"kind\": \"booked\", \"phone\": \"555-0101\"}"
+    },
+    {
+      "messageId": "m-02",
+      "body": "{\"booking_id\": \"B-102\", \"kind\": \"booked\", \"phone\": \"555-0102\"}"
+    },
+    {
+      "messageId": "m-03",
+      "body": "{\"booking_id\": \"B-101\", \"kind\": \"booked\", \"phone\": \"555-0101\"}"
+    },
+    {
+      "messageId": "m-04",
+      "body": "{\"booking_id\": \"B-103\", \"kind\""
+    },
+    {
+      "messageId": "m-05",
+      "body": "{\"booking_id\": \"B-104\", \"kind\": \"booked\", \"phone\": \"555-0104\"}"
+    },
+    {
+      "messageId": "m-06",
+      "body": "{\"booking_id\": \"B-101\", \"kind\": \"reminder\", \"phone\": \"555-0101\"}"
+    },
+    {
+      "messageId": "m-07",
+      "body": "{\"booking_id\": \"B-105\", \"kind\": \"booked\", \"phone\": \"555-0105\"}"
+    },
+    {
+      "messageId": "m-07",
+      "body": "{\"booking_id\": \"B-105\", \"kind\": \"booked\", \"phone\": \"555-0105\"}"
+    },
+    {
+      "messageId": "m-08",
+      "body": "{\"booking_id\": \"B-106\", \"kind\": \"booked\", \"phone\": \"555-0106\"}"
+    }
+  ]
+}

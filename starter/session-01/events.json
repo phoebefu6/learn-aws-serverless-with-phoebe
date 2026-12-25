@@ -1,0 +1,160 @@
+{
+  "good request": {
+    "version": "2.0",
+    "routeKey": "POST /bookings",
+    "rawPath": "/bookings",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "requestContext": {
+      "http": {
+        "method": "POST",
+        "path": "/bookings"
+      }
+    },
+    "isBase64Encoded": false,
+    "body": "{\"patient_id\": \"P-1042\", \"clinic\": \"Harbour Street\", \"slot\": \"2027-01-11T09:40\"}"
+  },
+  "encoded body": {
+    "version": "2.0",
+    "routeKey": "POST /bookings",
+    "rawPath": "/bookings",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "requestContext": {
+      "http": {
+        "method": "POST",
+        "path": "/bookings"
+      }
+    },
+    "isBase64Encoded": true,
+    "body": "eyJwYXRpZW50X2lkIjogIlAtMTA0MiIsICJjbGluaWMiOiAiSGFyYm91ciBTdHJlZXQiLCAic2xvdCI6ICIyMDI3LTAxLTExVDA5OjQwIn0="
+  },
+  "no patient": {
+    "version": "2.0",
+    "routeKey": "POST /bookings",
+    "rawPath": "/bookings",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "requestContext": {
+      "http": {
+        "method": "POST",
+        "path": "/bookings"
+      }
+    },
+    "isBase64Encoded": false,
+    "body": "{\"clinic\": \"Harbour Street\", \"slot\": \"2027-01-11T09:40\"}"
+  },
+  "wrong date format": {
+    "version": "2.0",
+    "routeKey": "POST /bookings",
+    "rawPath": "/bookings",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "requestContext": {
+      "http": {
+        "method": "POST",
+        "path": "/bookings"
+      }
+    },
+    "isBase64Encoded": false,
+    "body": "{\"patient_id\": \"P-1042\", \"clinic\": \"Harbour Street\", \"slot\": \"Monday 9:40\"}"
+  },
+  "two problems": {
+    "version": "2.0",
+    "routeKey": "POST /bookings",
+    "rawPath": "/bookings",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "requestContext": {
+      "http": {
+        "method": "POST",
+        "path": "/bookings"
+      }
+    },
+    "isBase64Encoded": false,
+    "body": "{\"patient_id\": 1042, \"clinic\": \"Harbour Street\", \"slot\": \"11/01/2027\"}"
+  },
+  "broken JSON": {
+    "version": "2.0",
+    "routeKey": "POST /bookings",
+    "rawPath": "/bookings",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "requestContext": {
+      "http": {
+        "method": "POST",
+        "path": "/bookings"
+      }
+    },
+    "isBase64Encoded": false,
+    "body": "{\"patient_id\": \"P-1042\", "
+  },
+  "a list, not a booking": {
+    "version": "2.0",
+    "routeKey": "POST /bookings",
+    "rawPath": "/bookings",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "requestContext": {
+      "http": {
+        "method": "POST",
+        "path": "/bookings"
+      }
+    },
+    "isBase64Encoded": false,
+    "body": "[1, 2, 3]"
+  },
+  "no body": {
+    "version": "2.0",
+    "routeKey": "POST /bookings",
+    "rawPath": "/bookings",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "requestContext": {
+      "http": {
+        "method": "POST",
+        "path": "/bookings"
+      }
+    },
+    "isBase64Encoded": false
+  },
+  "slot not free": {
+    "version": "2.0",
+    "routeKey": "POST /bookings",
+    "rawPath": "/bookings",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "requestContext": {
+      "http": {
+        "method": "POST",
+        "path": "/bookings"
+      }
+    },
+    "isBase64Encoded": false,
+    "body": "{\"patient_id\": \"P-1042\", \"clinic\": \"Mill Lane\", \"slot\": \"2027-01-11T10:20\"}"
+  },
+  "wrong route": {
+    "version": "2.0",
+    "routeKey": "GET /patients",
+    "rawPath": "/patients",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "requestContext": {
+      "http": {
+        "method": "GET",
+        "path": "/patients"
+      }
+    },
+    "isBase64Encoded": false
+  }
+}

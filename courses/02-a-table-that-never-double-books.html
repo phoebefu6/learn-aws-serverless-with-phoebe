@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 2 of 6. Choose keys for a DynamoDB table, read only what you need, and save a booking so that two patients can never get the same slot. Ends with a 25-minute Python drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="A table that never double-books - learn aws serverless with phoebe">
+<meta property="og:description" content="Session 2 of 6. Choose keys for a DynamoDB table, read only what you need, and save a booking so that two patients can never get the same slot. Ends with a 25-minute Python drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-aws-serverless-with-phoebe/courses/02-a-table-that-never-double-books.html">
+<!-- social:end -->
+<title>Session 2 · A table that never double-books - learn aws serverless with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-aws-serverless-with-phoebe</a> / Session 2 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">Serverless and Event-Driven Apps with Phoebe · Session 2 of 6</div>
+<h1>A table that never <span class="accent">double-books</span></h1>
+<p class="sub">Two patients tap at the same moment. This session shows why looking first is not enough, and how to let the table itself decide who gets the slot.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Key, condition, expiry</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">The "Book" button from session 1 works, but it forgets every booking as soon as it answers. Yesterday, in a test, two people tapped at the same moment. Both were told that 09:40 on Monday is theirs. The IT manager asks: "Can you promise that will not happen with real patients?"</p><div class="callout win"><p><strong>★ What you walk out with.</strong> A tested Python booking table that can never give one slot to two patients, and the reason why looking first is not enough.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers choosing keys and reading a DynamoDB table</span><h2>Start from the question</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">Amazon DynamoDB is a database without a server to look after. You find rows by their key, so choose the key from the question you will ask most. Reception asks: "What is booked at Harbour Street on Monday?"</p>
+<figure class="zoomable"><svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A table with clinic as the partition key and slot as the sort key. Rows with the same clinic sit together, in order of time. A query for Harbour Street on 11 January reads two rows. A scan reads every row.">
+<defs><filter id="saSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="saAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.saH{font:800 13px Inter,sans-serif;fill:#1B2038}.saS{font:400 12px Inter,sans-serif;fill:#1B2038}.saA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#saSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="66" width="420" height="200" rx="10" fill="#FFFFFF"/><rect x="42" y="100" width="396" height="66" rx="10" fill="#86DDB8"/><path d="M42 180 L438 180 M42 212 L438 212 M42 244 L438 244 M176 78 L176 256 M330 78 L330 256"/><rect x="560" y="84" width="280" height="62" rx="10" fill="#86DDB8"/><rect x="560" y="186" width="280" height="62" rx="10" fill="#C3CCEA"/><path d="M556 116 L444 130" marker-end="url(#saAr)"/><path d="M556 216 L456 210" marker-end="url(#saAr)"/></g>
+<text class="saA" x="30" y="50">BOOKINGS TABLE</text><text class="saA" x="54" y="92">clinic</text><text class="saA" x="190" y="92">slot</text><text class="saA" x="344" y="92">patient</text><text class="saS" x="54" y="124">Harbour Street</text><text class="saS" x="190" y="124">11 Jan, 09:00</text><text class="saS" x="344" y="124">P-7</text><text class="saS" x="54" y="152">Harbour Street</text><text class="saS" x="190" y="152">11 Jan, 09:40</text><text class="saS" x="344" y="152">P-1</text><text class="saS" x="54" y="201">Harbour Street</text><text class="saS" x="190" y="201">12 Jan, 09:00</text><text class="saS" x="344" y="201">P-3</text><text class="saS" x="54" y="233">Mill Lane</text><text class="saS" x="190" y="233">11 Jan, 09:40</text><text class="saS" x="344" y="233">P-9</text><text class="saH" x="576" y="110">Query</text><text class="saS" x="576" y="131">one clinic, one day: reads 2 rows</text><text class="saH" x="576" y="212">Scan</text><text class="saS" x="576" y="233">looks at every row in the table</text><text class="saS" x="30" y="290">Clinic and slot together are the key, so there can be only one row for Harbour Street at 09:40.</text></svg><figcaption>🔍 Click to zoom - the key decides what you can find quickly</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>Two parts make the key<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Part</th><th>At Brackenhall</th><th>What it does</th></tr><tr><td><strong>Partition key</strong></td><td>clinic</td><td>Groups rows. A query names exactly one</td></tr><tr><td><strong>Sort key</strong></td><td>slot</td><td>Orders the rows in the group, so you can ask for one day</td></tr><tr><td><strong>Both together</strong></td><td>clinic + slot</td><td>Must be unique. One row for each slot</td></tr></table><p>Write times as 2027-01-11T09:40, largest part first. Then the order of the text is also the order in time.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>A filter does not save you money<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>A <strong>query</strong> reads only the rows it asks for by key. A <strong>scan</strong> always reads the whole table. You can add a filter to either one, but DynamoDB applies it after reading, so you still pay for the rows it throws away.</p><p>If you often ask a second question, such as &quot;all bookings of this patient&quot;, add a <strong>global secondary index</strong>. It is a copy of the table with a different key. It can be slightly behind, so do not use it to decide whether a slot is free.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>DynamoDB or a relational database?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>DynamoDB fits when you know the questions in advance and they are simple. A relational database fits when people will keep asking new questions that join several tables, such as monthly reports.</p><p><a href="https://phoebefu6.github.io/learn-aws-architect-with-phoebe/">Architect for Failure ↗</a>, session 3, helps you choose.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers conditional writes</span><h2>Check and save in one step</h2><span class="tag concept">6 min live</span></div>
+<p class="lede">The usual code looks first: is 09:40 free? If yes, save. Between those two steps there is a gap, and another patient can fit in it.</p>
+<p><strong>Try it.</strong> Patient B taps a moment after patient A. Change the gap, then change how the function saves.</p>
+<div class="lp-box" id="race-lab"></div>
+<p>A normal save in DynamoDB replaces a row that has the same key, and gives no warning. A <strong>conditional write</strong> tells the table: save this only if the slot is free. The table checks and saves in one step, so there is no gap.</p>
+<details class="card"><summary><span class="mode live">Live</span>What it looks like in real code<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>With Python on AWS, it is one extra argument:</p><div class='prompt-box good'><span class='label'>★ boto3</span>table.put_item(Item=row, ConditionExpression=Attr(&quot;slot&quot;).not_exists())</div><p>If the slot is taken, DynamoDB saves nothing and returns <code>ConditionalCheckFailedException</code>. That is not a crash. It is a normal answer, so catch it and return the 409 from session 1.</p></div></details>
+<div class="callout example"><span class="ex-pill">Real world</span><p><strong>A queue in your code does not help.</strong> Some teams try to fix this with a lock inside the function. It works on a laptop. On AWS, two patients can get two copies of the function, and each copy has its own lock. The rule must live where the data lives.</p></div>
+<details class="card"><summary><span class="mode self">Self-study</span>When two rows must change together<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Moving an appointment means freeing one slot and taking another. If only one of the two happens, a patient has no slot or two.</p><p>A DynamoDB <strong>transaction</strong> groups up to 100 writes, and does all of them or none. Session 6 covers the harder case, when the steps are in different systems.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers data that expires</span><h2>Let old holds go</h2><span class="tag concept">4 min live</span></div>
+<p class="lede">Filling in the form takes a few minutes. Hold the slot for the patient while they type, but not forever.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A slot moves between three states. Free becomes held for ten minutes when a patient starts the form. Held becomes confirmed when the same patient finishes in time. Held becomes free again when ten minutes pass.">
+<defs><filter id="sbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="sbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.sbH{font:800 13px Inter,sans-serif;fill:#1B2038}.sbS{font:400 12px Inter,sans-serif;fill:#1B2038}.sbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#sbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="84" width="170" height="66" rx="10" fill="#FFFFFF"/><rect x="350" y="84" width="180" height="66" rx="10" fill="#C3CCEA"/><rect x="680" y="84" width="170" height="66" rx="10" fill="#86DDB8"/><path d="M204 108 L345 108" marker-end="url(#sbAr)"/><path d="M534 116 L675 116" marker-end="url(#sbAr)"/><path d="M440 154 C440 206 115 206 115 156" marker-end="url(#sbAr)" stroke-dasharray="7 6"/></g>
+<text class="sbH" x="46" y="112">Free</text><text class="sbS" x="46" y="133">no row, or an old hold</text><text class="sbH" x="366" y="112">Held</text><text class="sbS" x="366" y="133">expires at 09:12</text><text class="sbH" x="696" y="112">Confirmed</text><text class="sbS" x="696" y="133">never expires</text><text class="sbA" x="216" y="96">STARTS THE FORM</text><text class="sbA" x="546" y="104">SAME PATIENT,</text><text class="sbA" x="546" y="136">IN TIME</text><text class="sbA" x="216" y="222">TEN MINUTES PASS</text></svg><figcaption>🔍 Click to zoom - a hold ends by itself, so nobody has to clean up</figcaption></figure>
+<details class="card"><summary><span class="mode live">Live</span>Do not wait for the clean-up<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>DynamoDB can delete old rows for you. You give each row a time in seconds, and switch on <strong>time to live</strong> (TTL). But AWS says that rows are deleted within a few days, not at that moment.</p><p>So an old hold can still be in the table, and your code must treat it as free. Use TTL to keep the table tidy. Use your own check to decide.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Which reads are up to date?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>By default a DynamoDB read can be a moment behind the latest write. Ask for a <strong>strongly consistent</strong> read when that matters. The condition on a write always looks at the latest version of the row.</p></div></details></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Never give one slot to two patients</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">You get a small stand-in for DynamoDB. Write the five functions that hold a slot, confirm it, and list what is still free. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="2" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Read before you code (3 min).</strong> Open <code>starter/session-02/table.py</code> and read <code>put</code> and <code>query</code>. Say in one sentence what <code>put</code> does when the row already exists and there is no condition.</p><div class="prompt-box good"><span class="label">★ A save with a condition</span>table.put(row, condition=lambda current: current is None)
+# current is the row that is there now, or None
+# if the answer is False, nothing is saved and you get ConditionFailed</div></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-02
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> Start with <code>is_live</code>, because all the others use it. One test plays a rival patient who saves right after you look. If it fails, you are looking first and saving later.</p><div class="prompt-box good"><span class="label">★ The five functions</span>is_live(row, now)                          does this row still take the slot?
+hold(table, clinic, slot, patient, now)    ten minutes, only if free
+confirm(table, clinic, slot, patient, now) only for the patient who holds it
+day(table, clinic, date, now)              what is taken, for one clinic and day
+free_slots(table, clinic, date, times, now)</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code>.</p><div class="prompt-box good"><span class="label">★ What you should see</span>minute  0  P-1 holds 09:40             yes
+minute  1  P-2 holds 09:40             no
+minute 12  P-2 tries again             yes
+minute 13  P-1 confirms, too late      no
+minute 14  P-2 confirms                yes
+
+Still free: 09:00, 10:20
+Rows read: 1 of 73</div></div><div class="step"><p><strong>Answer the IT manager (3 min).</strong> Out loud: can you promise it, and what makes it true? Then explain why P-1 lost the slot at minute 13. Stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good answer.</strong> "Yes. The table itself refuses a second booking for the same clinic and time, however many patients tap at once. Patient 1 held the slot for ten minutes and did not finish, so at minute 12 it went to patient 2. On the page we should show the ten minutes, so that nobody is surprised."</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def is_live(row: dict | None, now: int) -&gt; bool:
+    """Does this row still take the slot? No row: no. Confirmed: yes. Held: only while now is before expires."""
+    if row is None:
+        return False
+    return "expires" not in row or now &lt; row["expires"]
+
+
+def hold(table: Table, clinic: str, slot: str, patient: str, now: int) -&gt; bool:
+    """Hold the slot for HOLD_SECONDS. True if it worked, False if someone else has it.
+
+    Do not look first and save later. Give put() a condition, so that the check and the save are one step.
+    """
+    row = {"clinic": clinic, "slot": slot, "patient": patient, "status": "held", "expires": now + HOLD_SECONDS}
+    try:
+        table.put(row, condition=lambda current: not is_live(current, now))
+    except ConditionFailed:
+        return False
+    return True
+
+
+def confirm(table: Table, clinic: str, slot: str, patient: str, now: int) -&gt; bool:
+    """Turn a hold into a booking. Works only if this patient holds the slot and the hold is still live.
+
+    Confirming your own booking a second time is fine, and is also True.
+    """
+    row = {"clinic": clinic, "slot": slot, "patient": patient, "status": "confirmed"}
+    try:
+        table.put(row, condition=lambda current: is_live(current, now) and current["patient"] == patient)
+    except ConditionFailed:
+        return False
+    return True
+
+
+def day(table: Table, clinic: str, date: str, now: int) -&gt; list[tuple[str, str, str]]:
+    """(slot, patient, status) for every live row at one clinic on one date, in slot order.
+
+    Read only that clinic and date. Old holds can still be in the table, so leave them out yourself.
+    """
+    return [(r["slot"], r["patient"], r["status"]) for r in table.query(clinic, date) if is_live(r, now)]
+
+
+def free_slots(table: Table, clinic: str, date: str, times: list[str], now: int) -&gt; list[str]:
+    """The times, such as "09:40", that nobody holds or has booked at this clinic on this date."""
+    taken = {slot for slot, _, _ in day(table, clinic, date, now)}
+    return [t for t in times if f"{date}T{t}" not in taken]</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: cancel a booking<span class="mini">8 min</span><span class="caret">▶</span></summary><div class="body"><p>Write <code>cancel(table, clinic, slot, patient)</code>. Only the patient who has the booking may cancel it. The stand-in has no delete, so save the row with <code>expires</code> set to 0 and let <code>is_live</code> do the rest.</p><p>Then decide: should a cancelled slot be free for everyone at once, or first for the waiting list? That is a question for reception, not for the database.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 3</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Check whether its <code>hold</code> looks first and saves later. Ask it why that is a problem.</li><li><strong>Find a &quot;look, then save&quot;</strong> in a system you know: stock, seats, meeting rooms. Write down what happens if two people do it together.</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 2 in your passport.</p><div class="quiz-q" data-answer="2"><p class="qtext">1 · A shop saves orders in DynamoDB. Two customers sometimes buy the last item. The code reads the stock, checks it, then writes. What is the best fix?</p><button class="qopt" type="button">A · Read the stock twice before writing</button><button class="qopt" type="button">B · Give the function more memory</button><button class="qopt" type="button">C · Write with a condition that stock is still above zero</button><button class="qopt" type="button">D · Scan the table before each order</button><p class="qwhy">The check must happen in the same step as the write. Reading more often makes the gap smaller, but it is still there.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">2 · You need today's bookings for one clinic from a table with two million rows. The key is clinic + slot. What should you use?</p><button class="qopt" type="button">A · A query with the clinic and the start of the slot</button><button class="qopt" type="button">B · A scan with a filter on clinic</button><button class="qopt" type="button">C · A scan, then filter in Python</button><button class="qopt" type="button">D · One read for each possible patient</button><p class="qwhy">A query reads only that clinic and day. A scan reads all two million rows, and a filter is applied after the reading is paid for.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">3 · TTL is on, and a hold expired five minutes ago. A query still returns it. What is happening?</p><button class="qopt" type="button">A · TTL is broken</button><button class="qopt" type="button">B · The table needs a new index</button><button class="qopt" type="button">C · The clock on the function is wrong</button><button class="qopt" type="button">D · Nothing unusual. Deleting can take days, so your code must check the time</button><p class="qwhy">TTL removes rows in the background, within a few days. Never use it to decide whether something is still valid.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Developer - Associate exam guide, DVA-C03</span><span class="note">Task 1.3: DynamoDB keys, queries and scans, consistency, and expiring data; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">DynamoDB developer guide</span><span class="note">Keys, condition expressions, filters, indexes, consistency, TTL, transactions; read 2026-12-25</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Capacity planning and prices</span><span class="note">Not taught. The lab uses on-demand tables, where you pay for each request</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">DynamoDB Accelerator and ElastiCache</span><span class="note">Named in the exam guide. Caching ideas are in Architect for Failure, session 4</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The rows and delays are invented for teaching</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 2 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>Key first</b><span>Choose it from the question you ask most.</span></div><div class="cheat-item"><b>Query, not scan</b><span>A query reads one group. A scan reads everything.</span></div><div class="cheat-item"><b>A filter is not free</b><span>It throws rows away after you paid to read them.</span></div><div class="cheat-item"><b>Conditional write</b><span>Check and save in one step. There is no gap.</span></div><div class="cheat-item"><b>A refused write</b><span>Is a normal answer. Turn it into a 409.</span></div><div class="cheat-item"><b>TTL is a cleaner</b><span>Not a clock. Check the time yourself.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>The same message, twice. The booking is safe. Now the patient should get a text about it, exactly one, even when the text company is busy and the queue delivers the message again.</p></div>
+<footer class="pagefoot"><span>Session 2 of 6 · learn-aws-serverless-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="01-one-request-one-function.html">← Prev: One request, one function</a> &nbsp;·&nbsp; <a href="03-the-same-message-twice.html">Next: The same message, twice →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

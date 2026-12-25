@@ -1,0 +1,12 @@
+{
+  "B-101": {
+    "owner": "patient-1",
+    "clinic": "Harbour Street",
+    "slot": "2027-01-11T09:40"
+  },
+  "B-102": {
+    "owner": "patient-2",
+    "clinic": "Mill Lane",
+    "slot": "2027-01-11T10:20"
+  }
+}
